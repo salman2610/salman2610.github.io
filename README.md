@@ -41,18 +41,13 @@ Status    : [ OPEN TO OPPORTUNITIES ]
 
 ## ✨ Site Features
 
-- 🌫️ **Vapour headline**: four titles (Security engineer, Pentester, AI developer, Full-stack) take turns, each dissolving left-to-right into drifting particles before the next one condenses.
-- 🔒 **Physical padlock pile**: translucent glass-plastic padlocks, keys and cubes with a small custom physics engine. Move the cursor to push them, click or tap to make them pop.
-- 🗝️ **A padlock that travels with you**: one lock and key follow the scroll, switching sides, then open, rattle, snap shut and react to each section (process steps, attack story, project cards) until they vanish into the footer.
-- 🧭 **"How I work"**: a pinned, six-step process (Recon → Map → Test → Exploit → Report → Remediate), each step with a mini terminal showing what it looks like.
-- 🕸️ **Attack story**: a scroll-driven network graph that walks through recon, enumeration, discovery, exploitation and remediation.
-- 🔍 **Glass lens on projects**: project cards tilt, light up under the cursor and show a magnifying glass lens on hover.
-- 🏅 **Certifications carousel**: the seven real certificates float in 3D, with the front card sharp and the rest tilted and blurred. The section pins while you scroll, so every certificate gets its turn before the page moves on. Arrow keys also work, and clicking the front card opens it in full.
-- 🧰 **Toolkit**: the tools I actually work with, shown as an interactive grid.
-- 🌍 **Dotted globe**: a draggable globe with a marker on Kozhikode and arcs to other cities.
-- ⌨️ **Command palette**: press `⌘K` / `Ctrl+K` to jump anywhere.
-- 🔊 **Sound toggle**, custom cursor, magnetic links and smooth scrolling.
-- ⚡ **Adaptive quality**: lighter settings on phones and weaker devices, an automatic fallback if the frame rate drops, and support for `prefers-reduced-motion`.
+- **Unified Three.js S-Monogram Identity**: A single GPU-accelerated WebGL particle system (`#morphWebgl`) that assembles into a sculpted double-ribbon **S** monogram in the hero, responds to pointer repulsion and click pulses, and morphs via chapter-synchronized GSAP ScrollTriggers into ultrasonic wave rings, an architectural grid, a 3D cybersecurity network graph, and back into the **S** finale at the closing section.
+- **Vapour Role Disintegration**: Canvas 2D particle-disintegration cycle (`Security Engineer`, `Penetration Tester`, `AI & Full-Stack Developer`, `Creative Technologist`) paired with editorial Instrument Serif + Syne typography.
+- **Interactive Ultrasonic Interferometry**: Pointer-reactive wave interference and optical dispersion simulation honoring my M.Sc. Physics background.
+- **Unified Attack Story & 6-Stage OWASP Methodology**: Pinned interactive simulation (`00 App → 01 Recon → 02 Map → 03 Test → 04 Exploit → 05 Report → 06 Remediate → Closed`) with animated network topology packet pulses, live browser state, and telemetry log.
+- **Product-First Art-Directed Case Studies**: Real product screenshots first (RedScribe, SiteReliant, Purple Agent, ProofLayer) with architecture workflow strips, 3D hover parallax, magnifying glass lens, SVG liquid distortion, and dedicated case-study pages.
+- **Pinned 3D Certifications Coverflow**: Full-scroll 3D carousel across all seven verified certificates with accessible fullscreen lightbox.
+- **Interactive Terminal (`whoami`, `help`, `sudo`)**, `⌘K` Command Palette, opt-in procedural Web Audio SFX, draggable Kozhikode globe, adaptive performance budgets, and `prefers-reduced-motion` + static SVG fallbacks.
 
 ---
 
@@ -60,11 +55,10 @@ Status    : [ OPEN TO OPPORTUNITIES ]
 
 | Layer | Technology |
 |-------|-----------|
-| **Structure** | HTML5, one page; styles in `assets/styles.css`, logic in `assets/app.js` |
-| **3D** | Three.js r158, **self-hosted** in `vendor/` and loaded with a Subresource Integrity hash |
-| **2D effects** | Canvas 2D (vapour text, particle field, globe) |
-| **Motion** | `requestAnimationFrame`, custom smooth scroll and physics |
-| **Fonts** | Syne · Inter, **self-hosted** (`fonts/`), no Google Fonts requests |
+| **Structure** | Semantic HTML5 (`index.html`), modular CSS (`assets/styles.css`, `assets/case.css`), vanilla JS (`src/app.src.js` → `assets/app.js`) |
+| **3D & Shaders** | Three.js r149 UMD, **self-hosted** in `vendor/` with SHA-384 Subresource Integrity |
+| **Motion & Scroll** | GSAP 3 + ScrollTrigger + Lenis, **self-hosted** in `vendor/` with SHA-384 SRI |
+| **Fonts** | Instrument Serif · Syne · Inter, **self-hosted** (`fonts/`), zero third-party requests |
 | **Hosting** | GitHub Pages |
 
 If the 3D library fails to load, the page still works and simply skips the padlocks.
