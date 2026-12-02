@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>InvoDesk — case study · P. Salmanul Faris</title>
+<meta name="description" content="InvoDesk: Offline-first GST billing, POS, and business operations platform. Case study by P. Salmanul Faris." />
+<link rel="canonical" href="https://salman2610.github.io/work/invodesk/" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1410%27/%3E%3Crect x=%2714%27 y=%2712%27 width=%2736%27 height=%2740%27 rx=%276%27 fill=%27none%27 stroke=%27%2310b981%27 stroke-width=%274%27/%3E%3Cpath d=%27M22 24h20M22 32h14M22 40h10%27 stroke=%27%23f3efe6%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#07070a" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="InvoDesk — case study" />
+<meta property="og:description" content="Offline-first GST billing, counter POS, inventory, and business operations platform." />
+<meta property="og:url" content="https://salman2610.github.io/work/invodesk/" />
+<meta property="og:image" content="https://salman2610.github.io/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="../../assets/case.css" />
+<script src="../../assets/case.js"></script>
+</head>
+<body style="--acc:#10b981">
+<header class="top"><a class="back" href="../../index.html#work">← Portfolio</a><span class="count">Case study 05 / 05</span><a class="nx" href="../proof-layer/index.html">ProofLayer →</a></header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow rv">Case study · 05</p>
+    <h1 class="rv" style="--len:8">Invo<wbr>Desk</h1>
+    <p class="lede rv">Offline-first GST billing, counter POS, and business operations.</p>
+    <dl class="meta rv"><div><dt>Status</dt><dd>Active</dd></div><div><dt>Type</dt><dd>Billing, POS &amp; inventory monorepo</dd></div><div><dt>Stack</dt><dd>Next.js 14 · Fastify · TypeScript</dd></div></dl>
+    <div class="cta rv"><a class="btn pri" href="https://invodesk-v3-nu.vercel.app/" target="_blank" rel="noopener noreferrer">View live</a><a class="btn" href="https://github.com/salman2610/InvoDesk" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+  </div>
+  <figure class="art rv"><img src="../../assets/img/cs/id-pos.webp" alt="InvoDesk Counter POS interface" width="1024" height="475" /></figure>
+</section>
+<section class="stats"><div class="rv"><strong>5</strong><span>shared monorepo packages</span></div><div class="rv"><strong>4</strong><span>payment modes incl. UPI QR</span></div><div class="rv"><strong>4</strong><span>GSTR-1 tables exported</span></div><div class="rv"><strong>2</strong><span>print formats (A4 + 80mm)</span></div></section>
+<section class="idea"><span class="lab rv">The idea</span><p class="rv">Retail counters and B2B wholesale traders cannot stop billing when the internet drops, and they cannot afford silent tax or inventory drift when it comes back. InvoDesk isolates Indian GST calculation, stock ledgers, invoice sequences, and idempotent offline sync into shared TypeScript packages — powering counter POS and executive operations identically.</p></section>
+<section class="shots"><span class="lab rv">In the product</span><figure class="shot rv"><div class="frame"><img src="../../assets/img/cs/id-pos.webp" alt="InvoDesk High-Speed Counter POS screenshot" width="1024" height="475" loading="lazy" /></div><figcaption><b>High-Speed Counter POS</b><span>Barcode lookup, category pills, keyboard shortcuts ([F2] clear, [F9] checkout), automatic intra-state CGST+SGST vs inter-state IGST switching, and Cash, dynamic NPCI UPI QR, Card, and Khata settlement.</span></figcaption></figure><figure class="shot rv"><div class="frame"><img src="../../assets/img/cs/id-dashboard.webp" alt="InvoDesk Executive Business Dashboard screenshot" width="1024" height="475" loading="lazy" /></div><figcaption><b>Executive Business Dashboard</b><span>Real-time daily sales, monthly revenue trends, customer Khata receivables, inventory cost valuation, top-selling SKU matrix, and live invoice stream.</span></figcaption></figure><figure class="shot rv"><div class="frame"><img src="../../assets/img/cs/id-inventory.webp" alt="InvoDesk Inventory and Stock Operations screenshot" width="1024" height="475" loading="lazy" /></div><figcaption><b>Inventory &amp; Stock Operations</b><span>Real-time SKU ledger with HSN tax classifications, cost vs selling margin, stock movement audit trail, and low-stock reorder thresholds.</span></figcaption></figure></section>
+<section class="flow"><span class="lab rv">How it works</span><ol><li class="rv"><b>01</b><h3>Scan &amp; cart</h3><p>Search by SKU, name, or barcode with live stock guards and keyboard-first counter shortcuts.</p></li><li class="rv"><b>02</b><h3>Calculate GST</h3><p>Shared @invodesk/gst engine computes HSN slabs and automatically switches CGST+SGST vs IGST.</p></li><li class="rv"><b>03</b><h3>Settle &amp; print</h3><p>Accept Cash, dynamic NPCI UPI QR, Card, or Khata credit, then issue A4 Section 31 tax invoices or 80mm thermal slips.</p></li><li class="rv"><b>04</b><h3>Queue offline</h3><p>Mutations write to a local outbox with unique client transaction IDs (tx_{deviceId}_{ts}_{rand}).</p></li><li class="rv"><b>05</b><h3>Reconcile</h3><p>POST /api/sync/push reconciles batches idempotently against append-only financial records — zero double-billing.</p></li></ol></section>
+<section class="feat"><span class="lab rv">What it does</span><div class="cards"><article class="card rv"><span>01</span><h3>Shared monorepo core</h3><p>Five isolated TypeScript packages — types, gst, billing, inventory, and sync — keep business rules identical across Web, planned Desktop, and Mobile clients.</p></article><article class="card rv"><span>02</span><h3>Dynamic NPCI UPI QR</h3><p>Generates live canvas UPI QR codes for GPay, PhonePe, Paytm, and BHIM directly at checkout alongside Cash change calculation and Khata credit booking.</p></article><article class="card rv"><span>03</span><h3>Section 31 GST &amp; GSTR-1</h3><p>Produces compliant A4 tax invoices, 80mm thermal receipts, 1-click WhatsApp invoice summaries, and automated GSTR-1 Tables 4, 5, 7, and 12 with JSON export.</p></article><article class="card rv"><span>04</span><h3>Audited stock ledger</h3><p>Tracks SALE, PURCHASE, DAMAGE, RETURN, and AUDIT_CORRECTION movements with real-time cost valuation and low-stock indicators.</p></article><article class="card rv"><span>05</span><h3>Idempotent offline sync</h3><p>Outbox mutation queue and server-side idempotent batch reconciliation prevent duplicate invoices or dropped sales across flaky store connections.</p></article><article class="card rv"><span>06</span><h3>Dual-mode UX</h3><p>Separates distraction-free high-speed counter billing from executive revenue, Khata receivables, and multi-branch inventory management.</p></article></div></section>
+<section class="dec"><span class="lab rv">Design decisions</span><ol><li class="rv"><span>01</span><div><h3>Business logic outside the UI</h3><p>GST tax slabs, invoice numbering, and sync conflict rules live in pure TypeScript packages so future Electron/Tauri or mobile clients never re-implement financial math.</p></div></li><li class="rv"><span>02</span><div><h3>Append-only financial records</h3><p>Financial transactions are immutable and keyed by deterministic client transaction IDs, making retries safe by construction.</p></div></li><li class="rv"><span>03</span><div><h3>Keyboard-first at the counter</h3><p>Retail cashiers shouldn’t hunt with a mouse during peak hours — [F2] clear and [F9] checkout keep billing fast even on low-end counter hardware.</p></div></li></ol></section>
+<section class="under"><span class="lab rv">Under the hood</span><ul class="chips rv"><li>Next.js 14</li><li>Fastify</li><li>TypeScript</li><li>npm Workspaces Monorepo</li><li>Indian GST / HSN</li><li>NPCI UPI QR</li><li>Form GSTR-1 JSON</li><li>Vercel</li></ul></section>
+<a class="next" href="../proof-layer/index.html"><span class="lab">Next case study</span><strong>ProofLayer</strong><em aria-hidden="true">→</em></a>
+</main>
+<footer><span>© 2026 P. Salmanul Faris</span><a href="../../index.html#contact">Get in touch</a></footer>
+</body>
+</html>
