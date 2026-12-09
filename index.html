@@ -26,7 +26,8 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="P. Salmanul Faris — Pentester Who Ships" />
+  <meta name="twitter:title" content="P. Salmanul Faris — Pentester Who Ships" />not running
+
   <meta name="twitter:description"
     content="Penetration tester and full-stack security engineer in Kozhikode, India. I test how real systems fail, then ship the fixes." />
   <meta name="twitter:image" content="https://salman2610.github.io/og.png" />
@@ -34,10 +35,10 @@
   <script
     type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"P. Salmanul Faris","url":"https://salman2610.github.io/","jobTitle":"Cybersecurity Engineer, Penetration Tester and Full-Stack Developer","address":{"@type":"PostalAddress","addressLocality":"Kozhikode","addressRegion":"Kerala","addressCountry":"IN"},"sameAs":["https://github.com/salman2610","https://www.linkedin.com/in/p-salmanul-faris-68b733249/","https://medium.com/@salmanulfariss642"],"knowsAbout":["Penetration testing","Vulnerability assessment","Application security","Full-stack development","AI research and development","Creative web engineering"]}</script>
 
-  <link rel="preload" href="fonts/syne-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/cabinet-grotesk-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/satoshi-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/styles.css" />
   <noscript>
     <style>
@@ -51,8 +52,8 @@
       }
 
       .hero-title .ln>span,
-      .hero-kicker,
-      .hero-bottom {
+      .hero-foot,
+      .hero-bar {
         opacity: 1 !important;
         transform: none !important
       }
@@ -123,7 +124,7 @@
     </div>
     <div class="pre-bottom">
       <div class="count" id="count">000</div>
-      <p class="what">Security as craft — initializing cipher.</p>
+      <p class="what">P. Salmanul Faris — Security &amp; Engineering</p>
     </div>
     <div class="bar" id="bar"></div>
   </div>
@@ -134,24 +135,31 @@
       <span class="sf-badge" aria-hidden="true">SF</span>
       <span class="mark-text">
         <span class="mark-name">P. Salmanul Faris</span>
-        <span class="mark-sub">SECURITY ENGINEER</span>
+        <span class="mark-sub">PENETRATION TESTER</span>
       </span>
     </a>
     <nav aria-label="Primary navigation">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#top" data-nav="top"><span class="nav-num">01</span> <span class="scr" data-text="Home">Home</span></a></li>
-        <li><a href="#work" data-nav="work"><span class="nav-num">02</span> <span class="scr" data-text="Work">Work</span></a></li>
-        <li><a href="#process" data-nav="process"><span class="nav-num">03</span> <span class="scr" data-text="Process">Process</span></a>
+        <span class="nav-morph-pill" id="navMorphPill" aria-hidden="true"></span>
+        <li><a href="#top" data-nav="top"><span class="nav-num">01</span> <span class="scr"
+              data-text="Home">Home</span></a></li>
+        <li><a href="#work" data-nav="work"><span class="nav-num">02</span> <span class="scr"
+              data-text="Work">Work</span></a></li>
+        <li><a href="#process" data-nav="process"><span class="nav-num">03</span> <span class="scr"
+              data-text="Process">Process</span></a>
         </li>
-        <li><a href="#lab" data-nav="lab"><span class="nav-num">04</span> <span class="scr" data-text="Lab">Lab</span></a></li>
-        <li><a href="#ch-beginning" data-nav="ch-beginning"><span class="nav-num">05</span> <span class="scr" data-text="Story">Story</span></a>
+        <li><a href="#lab" data-nav="lab"><span class="nav-num">04</span> <span class="scr"
+              data-text="Lab">Lab</span></a></li>
+        <li><a href="#ch-beginning" data-nav="ch-beginning"><span class="nav-num">05</span> <span class="scr"
+              data-text="About">About</span></a>
         </li>
       </ul>
     </nav>
     <div class="nav-tools">
-      <button class="nav-pill-btn" id="soundToggle" type="button" aria-label="Toggle ambient sound"
+      <button class="nav-pill-btn nav-util-btn" id="soundToggle" type="button" aria-label="Toggle ambient sound"
         aria-pressed="false">SFX OFF</button>
-      <button class="nav-pill-btn" id="cmdkTrigger" type="button" aria-label="Open quick navigation palette">⌘K</button>
+      <button class="nav-pill-btn nav-util-btn" id="cmdkTrigger" type="button"
+        aria-label="Open quick navigation palette">⌘K</button>
       <a class="nav-pill-btn nav-talk-btn magnet" href="#contact">Let's Talk ↗</a>
       <button class="nav-pill-btn nav-menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu"
         aria-expanded="false" aria-controls="mobileDrawer">MENU</button>
@@ -235,32 +243,29 @@
       </svg>
       <div class="hero-veil" aria-hidden="true"></div>
 
-      <div class="hero-center">
-        <div class="vapour-wrap" id="heroKicker"
-          aria-label="Kozhikode, India — Available for select work">
-          <canvas id="vapourCanvas" width="460" height="40" aria-hidden="true"></canvas>
-          <span class="vapour-fallback">KOZHIKODE, IN · AVAILABLE FOR SELECT WORK</span>
-        </div>
+      <div class="hero-top">
         <h1 class="hero-title" id="heroTitle">
-          <span class="ln"><span>Pentester</span></span>
-          <span class="ln"><span><span class="serif-accent">who ships.</span></span></span>
-          <span class="ln"><span>Built to hold.</span></span>
+          <span class="ln ln-1"><span>Pentester <span class="serif-accent">who ships.</span></span></span>
         </h1>
       </div>
 
-      <div class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true"><span>SCROLL</span><i></i></div>
-
       <div class="hero-bottom">
-        <div>
+        <div class="hero-foot">
           <p class="hero-sub">I test how real systems fail, then ship the fixes.</p>
+          <p class="hero-proof">4 flagship security tools · 8 shipped systems · OWASP VAPT</p>
           <div class="hero-cta-row">
-            <a class="btn-ed primary magnet" href="#ch-security" data-cursor="SIM">Watch Attack Simulation →</a>
-            <a class="btn-ed magnet" href="#work" data-cursor="WORK">Explore Work</a>
+            <a class="btn-ed primary btn-kinetic magnet" href="#ch-security" data-cursor="SIM">
+              <span class="btn-roll" data-text="Explore Security Work"><span>Explore Security Work</span></span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
-        <button class="vault-status" id="vaultStatus" type="button" aria-pressed="false" data-cursor="UNLOCK">
-          <i aria-hidden="true"></i><span>Unlock Security Vault</span>
-        </button>
+        <div class="hero-bar-right">
+          <button class="vault-status magnet" id="vaultStatus" type="button" aria-pressed="false" data-cursor="UNLOCK">
+            <span>Private Research</span>
+          </button>
+          <span class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">SCROLL ↓</span>
+        </div>
       </div>
     </section>
 
@@ -270,11 +275,8 @@
     <section class="ch-beginning" id="ch-beginning" aria-labelledby="ch01-heading">
       <div class="ch-head-row">
         <div>
-          <span class="chapter-tag">Chapter 01 — The Beginning</span>
-          <h2 class="h2" id="ch01-heading" style="margin-top:14px">A Curious Mind<br />with a <span class="serif-it"
-              style="color:var(--ember)">Physics Lens.</span></h2>
+          <h2 class="h2" id="ch01-heading">A Curious Mind<br />with a <span class="serif-it">Physics Lens.</span></h2>
         </div>
-        <span class="chapter-num-bg" aria-hidden="true">01</span>
       </div>
 
       <div class="begin-grid">
@@ -313,16 +315,9 @@
        ====================================================================== -->
     <section class="ch-craft light-section" id="ch-craft" aria-labelledby="ch02-heading">
       <div class="craft-inner">
-        <div class="ch-head-row">
-          <div>
-            <span class="chapter-tag">Chapter 02 — The Craft</span>
-          </div>
-          <span class="chapter-num-bg" aria-hidden="true">02</span>
-        </div>
-
         <div class="craft-statement">
-          <h2 class="craft-headline" id="ch02-heading">Engineering that<br />feels <span
-              class="serif-it">authored,</span><br />not assembled.</h2>
+          <h2 class="craft-headline" id="ch02-heading">Typography, shaders &amp;<br /><span class="serif-it">backend
+              defense.</span></h2>
           <p class="craft-copy">Testing other people's software for a living changes what you ship of your own. I treat
             typography, motion, shaders, and backend architecture as one continuous craft — where visual clarity and
             defensive engineering reinforce each other.</p>
@@ -365,11 +360,8 @@
       <div class="security-intro">
         <div class="ch-head-row">
           <div>
-            <span class="chapter-tag">Chapter 03 — Break</span>
-            <h2 class="h2" id="ch03-heading" style="margin-top:14px">Thinking Like an <span class="serif-it"
-                style="color:var(--ember)">Attacker.</span><br />Building Like a Defender.</h2>
+            <h2 class="h2" id="ch03-heading">Breaking systems<br />to <span class="serif-it">harden</span> them.</h2>
           </div>
-          <span class="chapter-num-bg" aria-hidden="true">03</span>
         </div>
         <div class="security-intro-grid">
           <p>My six-stage OWASP Top 10 penetration-testing methodology — experienced live on a simulated web application
@@ -383,7 +375,7 @@
       <div class="attack-story" id="attack-story">
         <div class="story-pin" id="storyPin">
           <div class="story-left" id="process">
-            <span class="story-sim-badge"><i></i> Simulated Engagement · OWASP Top 10 Methodology</span>
+            <span class="story-sim-badge">Simulated Engagement · OWASP Top 10 Methodology</span>
             <div class="story-text" id="storyText">
               <span class="story-num" id="storyNum">BASELINE</span>
               <p class="story-line step on" data-i="0"><b>A normal web application.</b><span>A login page, a dashboard,
@@ -441,9 +433,11 @@
                         class="sc-btn">Search</span><em class="sc-pin">1</em></div>
                     <div class="sc-tbl sc-hot"><em class="sc-pin">3</em>
                       <div class="sc-row sc-th">
-                        <span>Order</span><span>Customer</span><span>Total</span><span>Status</span></div>
+                        <span>Order</span><span>Customer</span><span>Total</span><span>Status</span>
+                      </div>
                       <div class="sc-row leak">
-                        <span>—</span><span>app_rw@db-internal</span><span>—</span><span>LEAK</span></div>
+                        <span>—</span><span>app_rw@db-internal</span><span>—</span><span>LEAK</span>
+                      </div>
                       <div class="sc-row"><span>ORD-1041</span><span>A. Rao</span><span>₹4,200</span><span>Paid</span>
                       </div>
                       <div class="sc-row"><span>ORD-1042</span><span>M.
@@ -476,11 +470,8 @@
       <div class="work-intro">
         <div class="ch-head-row">
           <div>
-            <span class="chapter-tag">Chapter 04 — The Builder</span>
-            <h2 class="h2" id="ch04-heading" style="margin-top:14px">Products That Solve<br /><span class="serif-it"
-                style="color:var(--ember)">Real Problems.</span></h2>
+            <h2 class="h2" id="ch04-heading">Selected Systems<br />&amp; <span class="serif-it">Tooling.</span></h2>
           </div>
-          <span class="chapter-num-bg" aria-hidden="true">04</span>
         </div>
         <div class="work-intro-grid">
           <p>Security platforms, verification engines, AI tooling, and reliability systems built end to end. Toggle
@@ -504,7 +495,6 @@
         <img id="spotBg" src="assets/img/art-07.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" />
         <div class="spotlight-veil" aria-hidden="true"></div>
         <div class="spotlight-inner">
-          <span class="chapter-tag">Flagship Build · 07</span>
           <h3 class="display spot-title">Purple<br /><span class="serif-it" style="color:var(--ember)">Team.</span></h3>
           <p class="spot-desc">A real-time threat-hunting dashboard mapped to MITRE ATT&amp;CK — live system telemetry
             on a FastAPI backend, surfaced through a React front end built to be read at a glance during an incident.
@@ -520,9 +510,8 @@
       <div class="work-archive">
         <div class="archive-head">
           <div>
-            <span class="chapter-tag">Open-Source Security Engineering</span>
-            <h3 class="h2" style="margin-top:12px;font-size:clamp(1.6rem,3.6vw,3rem)">Scanners &amp; <span
-                class="serif-it" style="color:var(--ember)">Pipelines.</span></h3>
+            <h3 class="h2" style="font-size:clamp(1.6rem,3.6vw,3rem)">Scanners &amp; <span
+                class="serif-it">Pipelines.</span></h3>
           </div>
           <span class="mono-label">CLICK ANY ROW FOR DETAILS</span>
         </div>
@@ -538,18 +527,15 @@
       <div class="lab-caps" id="capabilities">
         <div class="ch-head-row">
           <div>
-            <span class="chapter-tag">Chapter 05 — The Lab</span>
-            <h2 class="h2" id="ch05-heading" style="margin-top:14px">Experimenting with <span class="serif-it"
-                style="color:var(--ember)">AI</span>,<br />Tools &amp; Next-Gen Ideas.</h2>
+            <h2 class="h2" id="ch05-heading">AI Tooling, Security<br /><span class="serif-it">R&amp;D</span> &amp; Automation.</h2>
           </div>
-          <span class="chapter-num-bg" aria-hidden="true">05</span>
         </div>
 
         <div class="caps-body">
           <div id="caplist"></div>
           <div class="caps-visual" aria-hidden="true">
             <canvas id="capCanvas" width="240" height="240"></canvas>
-            <span class="caps-visual-tag">● active telemetry</span>
+            <span class="caps-visual-tag">LIVE TELEMETRY</span>
           </div>
         </div>
       </div>
@@ -557,8 +543,7 @@
       <!-- ATTACK SURFACE (WARM PAPER CONTRAST) -->
       <div class="as-sec light-section" id="attack-surface">
         <div class="as-head">
-          <span class="chapter-tag">Offensive Focus</span>
-          <h2 class="h2" style="margin-top:12px">Attack surface</h2>
+          <h2 class="h2">Attack surface</h2>
           <p>Where I look first, roughly in order of how often it pays off. Select any surface to inspect what is
             actually being tested.</p>
         </div>
@@ -575,8 +560,7 @@
       <div class="toolkit" id="toolkit">
         <div class="tk-top">
           <div>
-            <span class="chapter-tag">Operational Index</span>
-            <h2 class="h2" style="margin-top:12px">Toolkit</h2>
+            <h2 class="h2">Toolkit</h2>
             <p>What is actually open when I'm working.</p>
           </div>
           <div class="tk-filters" id="tkFilters" role="tablist" aria-label="Filter toolkit by category">
@@ -596,8 +580,7 @@
       <!-- BACKGROUND TIMELINE -->
       <div class="background" id="background">
         <div class="background-head">
-          <span class="chapter-tag">Trajectory</span>
-          <h2 class="h2" style="margin-top:12px">Background</h2>
+          <h2 class="h2">Background</h2>
           <p>From ultrasonic interferometry to full-stack engineering and penetration testing.</p>
         </div>
         <div class="bg-list" id="bgList">
@@ -648,14 +631,13 @@
       <div class="certs-sec" id="certifications">
         <div class="cx-pin" id="cxPin">
           <div class="cx-head">
-            <span class="chapter-tag">Verified Credentials</span>
-            <h2 class="h2" style="margin-top:12px">Certifications</h2>
+            <h2 class="h2">Certifications</h2>
             <p>Seven credentials, in my own order of relevance. Scroll to move through all seven, or click the front
               certificate to inspect it in full.</p>
           </div>
           <div class="cx-stage" id="cxStage" tabindex="0" role="region" aria-roledescription="carousel"
             aria-label="Certifications carousel. Scroll, drag, or use left and right arrow keys." data-cursor="DRAG">
-            <div class="cx-word" id="cxWord" aria-hidden="true">Proof, not claims.</div>
+            <div class="cx-word" id="cxWord" aria-hidden="true">VERIFIED CREDENTIALS</div>
             <div class="cx-track" id="cxTrack"></div>
           </div>
           <div class="cx-info" aria-live="polite">
@@ -676,8 +658,7 @@
       <!-- NOTES / MEDIUM WRITE-UPS -->
       <div class="journal" id="notes">
         <div class="journal-head">
-          <span class="chapter-tag">Field Notes</span>
-          <h2 class="h2" style="margin-top:12px">Write-ups</h2>
+          <h2 class="h2">Write-ups</h2>
           <p>Dispatches from real engagements and engineering builds.</p>
         </div>
         <a class="jrow"
@@ -704,7 +685,6 @@
        ====================================================================== -->
     <section class="proof" aria-label="Engineering philosophy">
       <div class="proof-inner">
-        <span class="chapter-tag">Chapter 06 — Beyond</span>
         <blockquote class="proof-quote">“Security isn't a phase you bolt on at the end. I build software and try to
           break it — sometimes in the same week — because that's the only way either discipline gets taken seriously.”
         </blockquote>
@@ -721,12 +701,11 @@
           builds.</span>
       </div>
 
-      <h2 class="contact-headline" id="contact-heading">Build. Research.<br />Teach. <span
-          class="serif-it">Create.</span></h2>
+      <h2 class="contact-headline" id="contact-heading">Available for<br /><span class="serif-it">security</span> &amp;
+        builds.</h2>
 
       <div class="email-actions">
         <a href="mailto:salmanulfariss642@gmail.com" class="email-pill magnet" data-cursor="EMAIL">
-          <span class="dot"></span>
           <span class="scr" data-text="salmanulfariss642@gmail.com">salmanulfariss642@gmail.com</span>
         </a>
         <button type="button" class="copy-email-btn magnet" id="copyEmailBtn"
@@ -736,16 +715,16 @@
       <div class="doc-row">
         <a class="doc-pill magnet" href="https://salman2610.github.io/Salmanul_Faris_Cybersecurity_Resume%20.pdf"
           target="_blank" rel="noopener noreferrer" data-cursor="PDF">
-          <span class="dot"></span><span class="scr" data-text="Download résumé">Download résumé</span>
+          <span class="scr" data-text="Download résumé">Download résumé</span>
         </a>
         <a class="doc-pill magnet" href="https://salman2610.github.io/Redacted%20Report.pdf" target="_blank"
           rel="noopener noreferrer" data-cursor="PDF">
-          <span class="dot dot-b"></span><span class="scr" data-text="View redacted VAPT report">View redacted VAPT
+          <span class="scr" data-text="View redacted VAPT report">View redacted VAPT
             report</span>
         </a>
         <a class="doc-pill magnet" href="https://medium.com/@salmanulfariss642" target="_blank"
           rel="noopener noreferrer" data-cursor="READ">
-          <span class="dot dot-c"></span><span class="scr" data-text="Read Medium write-ups">Read Medium
+          <span class="scr" data-text="Read Medium write-ups">Read Medium
             write-ups</span>
         </a>
       </div>
@@ -790,10 +769,16 @@
     defer></script>
   <script src="vendor/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV"
     defer></script>
-  <script src="vendor/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"
+  <script src="vendor/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc"
     defer></script>
   <script src="vendor/ScrollTrigger.min.js"
-    integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" defer></script>
+    integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" defer></script>
+  <script src="vendor/SplitText.min.js"
+    integrity="sha384-xb96EMJeax+NLXMC88ZBa1xAeAW+kn+horHh/zFlbMLG2UPWhMJJSlv7fi57hS+Q" defer></script>
+  <script src="vendor/CustomEase.min.js"
+    integrity="sha384-JCMGAgtMgo/19ttIm8BSnUFxOA5KAxaKT7jZdTDtaL0df8+CHKRo9XFCmhsvUlXG" defer></script>
+  <script src="vendor/Flip.min.js"
+    integrity="sha384-lg3+EgIwmxYq9YD4ix279pdUEasqmOS17fF+2mI/NEg6JHkawYaWYpJ6nKZenPOy" defer></script>
   <script src="assets/app.js" defer></script>
 </body>
 

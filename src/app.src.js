@@ -436,6 +436,8 @@
       pre.classList.add("done");
       document.body.classList.remove("locked");
       document.body.classList.add("ready");
+      if (window._playHeroIntro) window._playHeroIntro();
+      window.dispatchEvent(new Event("hero:ready"));
       if (lenis) {
         if (!location.hash) lenis.scrollTo(0, { immediate: true });
         lenis.start();
@@ -687,19 +689,28 @@
     })();
   })();
 
-  /* ---------- Magnetic Buttons & Text Scramble ---------- */
+  /* ---------- Spring-Physics Magnetic Buttons (GSAP quickTo) & Text Scramble ---------- */
   function bindMagnets() {
     if (reduced || coarse) return;
     document.querySelectorAll(".magnet").forEach(function (el) {
       if (el._magBound) return;
       el._magBound = true;
+      var qx = window.gsap ? window.gsap.quickTo(el, "x", { duration: 0.42, ease: "power3.out" }) : null;
+      var qy = window.gsap ? window.gsap.quickTo(el, "y", { duration: 0.42, ease: "power3.out" }) : null;
       el.addEventListener("mousemove", function (e) {
         var r = el.getBoundingClientRect();
-        var dx = (e.clientX - (r.left + r.width / 2)) * 0.2;
-        var dy = (e.clientY - (r.top + r.height / 2)) * 0.24;
-        el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.26;
+        if (qx && qy) { qx(dx); qy(dy); }
+        else el.style.transform = "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0)";
       });
-      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+      el.addEventListener("mouseleave", function () {
+        if (window.gsap) {
+          window.gsap.to(el, { x: 0, y: 0, duration: 0.72, ease: "elastic.out(1, 0.42)", overwrite: "auto" });
+        } else {
+          el.style.transform = "";
+        }
+      });
     });
   }
   bindMagnets();
@@ -2126,6 +2137,44 @@
     var hexCore = new T.Mesh(hexGeo, titaniumMat);
     sMesh.add(hexCore);
 
+    var hexEdges = new T.LineSegments(
+      new T.EdgesGeometry(hexGeo, 18),
+      new T.LineBasicMaterial({ color: 0xd6d0c4, transparent: true, opacity: 0.26 })
+    );
+    sMesh.add(hexEdges);
+
+    /* Interlocking 6-Plate Armor Perimeter + Radial Struts */
+    var armorPlates = [];
+    var plateShape = new T.Shape();
+    plateShape.moveTo(-0.42, 0.94);
+    plateShape.lineTo(0.42, 0.94);
+    plateShape.lineTo(0.56, 1.24);
+    plateShape.lineTo(-0.56, 1.24);
+    plateShape.closePath();
+    var plateGeo = new T.ExtrudeGeometry(plateShape, {
+      depth: 0.14,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.032,
+      bevelSegments: 4
+    });
+    plateGeo.translate(0, 0, -0.07);
+    var plateEdgeGeo = new T.EdgesGeometry(plateGeo, 22);
+    var plateEdgeMat = new T.LineBasicMaterial({ color: 0xd6d0c4, transparent: true, opacity: 0.22 });
+    var strutGeo = new T.BoxGeometry(0.045, 0.36, 0.09);
+    for (var api = 0; api < 6; api++) {
+      var pWrap = new T.Group();
+      var pAng = (api / 6) * Math.PI * 2 + Math.PI / 6;
+      pWrap.rotation.z = pAng - Math.PI / 2;
+      var pMesh = new T.Mesh(plateGeo, brushedMat);
+      var pEdge = new T.LineSegments(plateEdgeGeo, plateEdgeMat);
+      var pStrut = new T.Mesh(strutGeo, chromeEdgeMat);
+      pStrut.position.set(0, 0.92, -0.04);
+      pWrap.add(pMesh, pEdge, pStrut);
+      sMesh.add(pWrap);
+      armorPlates.push({ grp: pWrap, ang: pAng });
+    }
+
     /* Chamfered mirror-chrome inner hex bezel */
     var innerBezel = new T.Mesh(new T.TorusGeometry(0.58, 0.036, 20, 6), chromeEdgeMat);
     innerBezel.rotation.z = Math.PI / 6;
@@ -2162,7 +2211,7 @@
     irisDisc.position.z = 0.205;
     sMesh.add(irisDisc);
 
-    /* Minimalist Dark-Obsidian Recessed Keyhole Silhouette inside the glowing iris */
+    /* Minimalist Dark-Obsidian Recessed Keyhole Silhouette */
     var darkCoreMat = new T.MeshStandardMaterial({ color: 0x050508, roughness: 0.35, metalness: 0.7 });
     var khTop = new T.Mesh(new T.CylinderGeometry(0.082, 0.082, 0.04, 24), darkCoreMat);
     khTop.rotation.x = Math.PI / 2;
@@ -2171,7 +2220,7 @@
     khSlot.position.set(0, -0.065, 0.215);
     sMesh.add(khTop, khSlot);
 
-    /* 2. Existing Circular Machined Titanium Arcs (independent speeds + smooth counter-rotation) */
+    /* 2. Circular Machined Titanium Arcs & Measurement Bezel */
     var dialOuter = new T.Group();
     var vaultArcs = [];
     var arcSpeeds = [0.14, -0.09, 0.21];
@@ -2185,14 +2234,13 @@
       dialOuter.add(aWrap);
       vaultArcs.push({ grp: aWrap, baseRot: baseRot, speed: arcSpeeds[seg], ang: baseRot + Math.PI * 0.24 });
     }
-    /* Precision 48-tick horology measurement bezel */
     var tickRing = new T.Group();
     var tickGeo = new T.BoxGeometry(0.012, 0.095, 0.018);
     var majorTickGeo = new T.BoxGeometry(0.018, 0.15, 0.022);
     for (var tk = 0; tk < 48; tk++) {
       var ta = (tk / 48) * Math.PI * 2;
       var isMajor = tk % 8 === 0;
-      var tick = new T.Mesh(isMajor ? majorTickGeo : tickGeo, isMajor ? emberMat : boneLineMat);
+      var tick = new T.Mesh(isMajor ? majorTickGeo : tickGeo, boneLineMat);
       tick.position.set(Math.cos(ta) * 1.58, Math.sin(ta) * 1.58, 0);
       tick.rotation.z = ta - Math.PI / 2;
       tickRing.add(tick);
@@ -2200,12 +2248,37 @@
     dialOuter.add(tickRing);
     sMesh.add(dialOuter);
 
-    /* 3. Counter-Rotating Precision Hairline Orbital Rings */
+    /* 3. Counter-Rotating Hairline Orbital Rings */
     var sWire = new T.Group();
     var fineOrbit1 = new T.Mesh(new T.TorusGeometry(1.84, 0.006, 8, 128), boneLineMat);
-    var fineOrbit2 = new T.Mesh(new T.TorusGeometry(1.12, 0.011, 8, 96, Math.PI * 1.25), emberMat);
+    var fineOrbit2 = new T.Mesh(new T.TorusGeometry(1.12, 0.011, 8, 96, Math.PI * 1.25), boneLineMat);
     sWire.add(fineOrbit1, fineOrbit2);
     sGroup.add(sWire);
+
+    /* 4. Stationary Interactive Particle Field (ambient float + spring-displacement around cursor) */
+    var streamN = small ? 80 : 190;
+    var streamPos = new Float32Array(streamN * 3);
+    var streamCol = new Float32Array(streamN * 3);
+    var streamMeta = [];
+    for (var sti = 0; sti < streamN; sti++) {
+      var sx = -5.4 + Math.random() * 6.8;
+      var sy = (Math.random() - 0.5) * 3.4;
+      var sz = (Math.random() - 0.5) * 1.2;
+      var isHot = Math.random() < 0.36;
+      streamMeta.push({ x0: sx, y0: sy, x: sx, y: sy, z: sz, ph: Math.random() * 6.28, amp: 0.04 + Math.random() * 0.08 });
+      streamPos[sti * 3] = sx;
+      streamPos[sti * 3 + 1] = sy;
+      streamPos[sti * 3 + 2] = sz;
+      streamCol[sti * 3] = isHot ? 1.0 : 0.95;
+      streamCol[sti * 3 + 1] = isHot ? 0.36 : 0.92;
+      streamCol[sti * 3 + 2] = isHot ? 0.15 : 0.86;
+    }
+    var streamGeo = new T.BufferGeometry();
+    streamGeo.setAttribute("position", new T.BufferAttribute(streamPos, 3));
+    streamGeo.setAttribute("color", new T.BufferAttribute(streamCol, 3));
+    var streamMat = new T.PointsMaterial({ size: 0.048, vertexColors: true, transparent: true, opacity: 0.72, blending: T.AdditiveBlending, depthWrite: false });
+    var streamPoints = new T.Points(streamGeo, streamMat);
+    scene.add(streamPoints);
 
     /* Far Background Spatial Depth Plane: Restrained Atmospheric Star Field */
     var bgN = small ? 80 : 180;
@@ -2226,7 +2299,7 @@
       transparent: true,
       depthWrite: false,
       blending: T.AdditiveBlending,
-      uniforms: { uOpacity: { value: 0.85 }, uUnlock: irisMat.uniforms.uUnlock },
+      uniforms: { uOpacity: { value: 0.85 }, uUnlock: { value: 0 } },
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader: [
         "precision highp float; varying vec2 vUv; uniform float uOpacity; uniform float uUnlock;",
@@ -2494,7 +2567,7 @@
         vaultStatus.classList.toggle("unlocked", vaultUnlocked);
         vaultStatus.setAttribute("aria-pressed", vaultUnlocked ? "true" : "false");
         if (vaultStatusText) {
-          vaultStatusText.textContent = vaultUnlocked ? "Vault Unlocked · Re-lock" : "Unlock Security Vault";
+          vaultStatusText.textContent = vaultUnlocked ? "Private Research · Lock" : "Private Research";
         }
       }
     }
@@ -2534,7 +2607,7 @@
       morphState.netAlpha = idx === 3 ? 0.3 : 0;
       morphState.opacity = !wide ? (idx === 0 ? 0.22 : idx === 5 ? 0.45 : 0.14)
         : (idx === 0 ? 0.42 : idx === 5 ? 0.8 : idx === 3 ? 0.56 : idx === 1 ? 0.44 : 0.16);
-      morphState.sScale = idx === 0 ? (wide ? 0.94 : 0.56) : idx === 5 && wide ? 0.62 : 0.001;
+      morphState.sScale = idx === 0 ? (wide ? 0.94 : 0.56) : 0.001;
     }
 
     if (window.ScrollTrigger) {
@@ -2574,7 +2647,11 @@
       smx += (pmx - smx) * ease;
       smy += (pmy - smy) * ease;
       clickPulse *= Math.exp(-3.6 * dt);
-      unlockBlend += ((vaultUnlocked ? 1 : 0) - unlockBlend) * Math.min(1, ease * 1.45);
+      var targetX = innerWidth > 900 ? 0.36 : 0.0;
+      var proxDist = Math.hypot(smx - targetX, smy);
+      var hoverProx = morphState.targetIdx === 0 ? Math.max(0, 1 - proxDist / 0.55) : 0;
+      var targetUnlock = vaultUnlocked ? 1 : hoverProx * 0.78;
+      unlockBlend += (targetUnlock - unlockBlend) * Math.min(1, ease * 1.55);
 
       var targetArr = FORMATIONS[morphState.targetIdx] || sPts;
       curShift += (morphState.xShift - curShift) * ease;
@@ -2633,7 +2710,7 @@
 
       var sep = Math.min(1.0, unlockBlend * 0.75 + heroScrollP * 0.85);
 
-      /* Animate Clean Precision Circular Vault (independent ring speeds + subtle radial & Z-depth motion) */
+      /* Animate Hexagonal Titanium Vault + Interlocking Armor + Left-Side Traveling Particles */
       var curS = sGroup.scale.x + (morphState.sScale - sGroup.scale.x) * ease;
       sGroup.scale.setScalar(curS);
       sGroup.visible = curS > 0.02;
@@ -2645,7 +2722,6 @@
         sMesh.rotation.y = smx * 0.46 + Math.sin(time * 0.32) * 0.18 + heroScrollP * 0.4;
         sMesh.rotation.x = -smy * 0.3 + Math.cos(time * 0.28) * 0.08 - heroScrollP * 0.14;
 
-        /* Existing circular rings: independent counter-rotation + subtle radial expansion */
         dialOuter.position.z = -sep * 0.22;
         dialOuter.rotation.y = -heroScrollP * 0.22;
         tickRing.rotation.z = -time * 0.06 - sep * 0.42;
@@ -2657,16 +2733,49 @@
           va.grp.position.set(Math.cos(va.ang) * pushOut, Math.sin(va.ang) * pushOut, sep * 0.12 + clickPulse * 0.06);
         }
 
-        /* Central lock bezel, breathing iris & keyhole */
+        for (var apj = 0; apj < armorPlates.length; apj++) {
+          var ap = armorPlates[apj];
+          var apOut = unlockBlend * 0.18 + clickPulse * 0.1 + Math.sin(time * 1.1 + apj) * 0.008;
+          ap.grp.position.set(Math.cos(ap.ang) * apOut, Math.sin(ap.ang) * apOut, -sep * 0.08);
+        }
+
         innerBezel.position.z = 0.19 + sep * 0.16;
         irisDisc.position.z = 0.205 + sep * 0.2;
         khTop.position.z = 0.22 + sep * 0.26;
         khSlot.position.z = 0.22 + sep * 0.26;
 
+        var unlockVal = Math.min(1, unlockBlend + clickPulse * 0.4);
         irisMat.uniforms.uTime.value = time;
-        irisMat.uniforms.uUnlock.value = Math.min(1, unlockBlend + clickPulse * 0.4);
-        sWire.rotation.set(sMesh.rotation.x * 0.5 + heroScrollP * 0.38, sMesh.rotation.y * 0.5 - heroScrollP * 0.22, -time * 0.16 - unlockBlend * 1.1 - clickPulse * 0.9);
+        irisMat.uniforms.uUnlock.value = unlockVal;
+        sHaloMat.uniforms.uUnlock.value = unlockVal;
         sHaloMat.uniforms.uOpacity.value = Math.min(isWide ? 0.22 : 0.14, curS * 0.24);
+        sWire.rotation.set(sMesh.rotation.x * 0.5 + heroScrollP * 0.38, sMesh.rotation.y * 0.5 - heroScrollP * 0.22, -time * 0.16 - unlockBlend * 1.1 - clickPulse * 0.9);
+      }
+
+      /* Stationary interactive particle field: ambient breathe + elastic cursor displacement */
+      var showStream = morphState.targetIdx === 0 && heroScrollP < 0.9;
+      streamPoints.visible = showStream;
+      if (showStream) {
+        streamMat.opacity = 0.72 * (1 - heroScrollP);
+        var stArr = streamGeo.attributes.position.array;
+        for (var stj = 0; stj < streamN; stj++) {
+          var sm = streamMeta[stj];
+          var tx = sm.x0 + Math.cos(time * 0.65 + sm.ph) * sm.amp;
+          var ty = sm.y0 + Math.sin(time * 0.85 + sm.ph) * sm.amp;
+          var dxs = tx - ptrX, dys = ty - ptrY, ds2 = dxs * dxs + dys * dys;
+          if (ds2 < 2.1 && ds2 > 0.001) {
+            var dist = Math.sqrt(ds2);
+            var push = (1 - dist / 1.45) * (0.62 + clickPulse * 0.45);
+            tx += (dxs / dist) * push;
+            ty += (dys / dist) * push;
+          }
+          sm.x += (tx - sm.x) * Math.min(1, dt * 7.5);
+          sm.y += (ty - sm.y) * Math.min(1, dt * 7.5);
+          stArr[stj * 3] = sm.x;
+          stArr[stj * 3 + 1] = sm.y;
+          stArr[stj * 3 + 2] = sm.z;
+        }
+        streamGeo.attributes.position.needsUpdate = true;
       }
 
       ren.render(scene, cam);
@@ -2675,126 +2784,143 @@
   })();
 
   /* ========================================================================
-     CUSTOM SPLITTEXT KINETIC TYPOGRAPHY + SCROLL-LINKED TEXT TRANSFORMS
+     GSAP 3.13 SPLITTEXT KINETIC TYPOGRAPHY + MATCHMEDIA CHOREOGRAPHY
      ======================================================================== */
   (function () {
-    if (reduced || innerWidth <= 900 || !window.gsap || !window.ScrollTrigger) return;
-
-    function splitChars(el) {
-      if (!el || el._splitDone) return [];
-      el._splitDone = true;
-      var plain = el.textContent.trim().replace(/\s+/g, " ");
-      el.setAttribute("aria-label", plain);
-      var chars = [];
-      function walk(node) {
-        if (node.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          var parts = node.nodeValue.split(/(\s+)/);
-          parts.forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              frag.appendChild(document.createTextNode(part));
-            } else {
-              var wSpan = document.createElement("span");
-              wSpan.className = "st-word";
-              wSpan.setAttribute("aria-hidden", "true");
-              for (var c = 0; c < part.length; c++) {
-                var cSpan = document.createElement("span");
-                cSpan.className = "st-char";
-                cSpan.textContent = part[c];
-                wSpan.appendChild(cSpan);
-                chars.push(cSpan);
-              }
-              frag.appendChild(wSpan);
-            }
-          });
-          node.parentNode.replaceChild(frag, node);
-        } else if (node.nodeType === 1 && node.tagName !== "BR") {
-          Array.prototype.slice.call(node.childNodes).forEach(walk);
-        }
-      }
-      Array.prototype.slice.call(el.childNodes).forEach(walk);
-      return chars;
+    if (reduced || !window.gsap || !window.ScrollTrigger) return;
+    if (window.SplitText) {
+      window.gsap.registerPlugin(window.ScrollTrigger, window.SplitText);
+    }
+    if (window.CustomEase) {
+      window.gsap.registerPlugin(window.CustomEase);
+      window.CustomEase.create("editorial", "0.16, 1, 0.3, 1");
+    }
+    if (window.Flip) {
+      window.gsap.registerPlugin(window.Flip);
     }
 
-    /* Character-by-character 3D masked reveal on every chapter heading */
-    ["#ch01-heading", "#ch02-heading", "#ch03-heading", "#ch04-heading", "#ch05-heading"].forEach(function (sel) {
-      var el = document.querySelector(sel);
-      if (!el) return;
-      var chars = splitChars(el);
-      if (!chars.length) return;
-      window.gsap.from(chars, {
-        yPercent: 115,
-        rotateX: -48,
-        opacity: 0,
-        duration: 0.78,
-        stagger: 0.018,
-        ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 86%", once: true }
+    /* Cursor-origin radial liquid fill tracking on kinetic CTA buttons */
+    document.querySelectorAll(".btn-ed.btn-kinetic").forEach(function (btn) {
+      btn.addEventListener("pointerenter", function (e) {
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty("--bx", (e.clientX - r.left).toFixed(1) + "px");
+        btn.style.setProperty("--by", (e.clientY - r.top).toFixed(1) + "px");
       });
     });
 
-    /* Hero Character-by-Character Entrance (distinct timing for Syne sans vs Instrument Serif italic) + Pointer Displacement */
-    var heroTitleEl = document.getElementById("heroTitle");
-    if (heroTitleEl && !heroTitleEl._heroSplit) {
-      heroTitleEl._heroSplit = true;
-      var hChars = [];
-      heroTitleEl.querySelectorAll(".ln > span").forEach(function (sp, lineIdx) {
-        var leaf = sp.querySelector(".serif-accent") || sp;
-        var isSerif = leaf.classList.contains("serif-accent");
-        var txt = leaf.textContent;
-        leaf.textContent = "";
-        for (var ci = 0; ci < txt.length; ci++) {
-          var chSpan = document.createElement("span");
-          chSpan.className = "hero-ch";
-          chSpan.textContent = txt[ci] === " " ? "\u00A0" : txt[ci];
-          var delay = (lineIdx * 0.12) + ci * (isSerif ? 0.036 : 0.022);
-          chSpan.style.setProperty("--ch-d", delay.toFixed(3) + "s");
-          leaf.appendChild(chSpan);
-          hChars.push(chSpan);
-        }
-      });
-      if (!coarse && hChars.length) {
-        var heroSec = document.getElementById("top");
-        if (heroSec) {
-          heroSec.addEventListener("mousemove", function (e) {
-            for (var i = 0; i < hChars.length; i++) {
-              var c = hChars[i], r = c.getBoundingClientRect();
-              var dx = (r.left + r.width / 2) - e.clientX;
-              var dy = (r.top + r.height / 2) - e.clientY;
-              var dist = Math.hypot(dx, dy);
-              if (dist < 95 && dist > 1) {
-                var push = (1 - dist / 95) * 7;
-                c.classList.add("disp");
-                c.style.transform = "translate3d(" + ((dx / dist) * push).toFixed(1) + "px," + ((dy / dist) * push).toFixed(1) + "px,0)";
-              } else if (c.classList.contains("disp")) {
-                c.style.transform = "";
-                c.classList.remove("disp");
-              }
-            }
-          }, { passive: true });
-          heroSec.addEventListener("mouseleave", function () {
-            hChars.forEach(function (c) { c.style.transform = ""; c.classList.remove("disp"); });
+    var mm = window.gsap.matchMedia();
+
+    mm.add("(min-width: 901px)", function () {
+      var splits = [];
+
+      /* Masked SplitText reveal on chapter headings (Bricolage Grotesque + Newsreader) */
+      ["#ch01-heading", "#ch02-heading", "#ch03-heading", "#ch04-heading", "#ch05-heading"].forEach(function (sel) {
+        var el = document.querySelector(sel);
+        if (!el) return;
+        if (window.SplitText) {
+          var st = window.SplitText.create(el, { type: "lines,words,chars", mask: "lines" });
+          splits.push(st);
+          window.gsap.from(st.chars, {
+            yPercent: 112,
+            opacity: 0,
+            duration: 0.72,
+            stagger: 0.015,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 86%", once: true }
           });
         }
-      }
-    }
-
-    /* Scroll-linked Hero typography choreography: different speeds for sans vs italic serif ("who ships." glides toward the Vault!) */
-    var heroLines = document.querySelectorAll(".hero-title .ln");
-    if (heroLines.length) {
-      heroLines.forEach(function (ln, idx) {
-        var isSerifLine = !!ln.querySelector(".serif-accent");
-        window.gsap.to(ln, {
-          xPercent: isSerifLine ? 11 : (idx === 0 ? -6 : -3),
-          yPercent: isSerifLine ? -6 : 0,
-          opacity: isSerifLine ? 0.05 : 0.28,
-          filter: isSerifLine ? "blur(3px)" : "none",
-          ease: "none",
-          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-        });
       });
-    }
+
+      /* Hero Character-by-Character GSAP SplitText Entrance + Pointer Displacement */
+      var heroTitleEl = document.getElementById("heroTitle");
+      if (heroTitleEl && !heroTitleEl._heroSplit) {
+        heroTitleEl._heroSplit = true;
+        heroTitleEl.classList.add("gsap-hero");
+        var hChars = [];
+        if (window.SplitText) {
+          var heroSt = window.SplitText.create(heroTitleEl, { type: "chars", charsClass: "hero-ch" });
+          splits.push(heroSt);
+          hChars = heroSt.chars || [];
+        }
+
+        if (hChars.length) {
+          window.gsap.set(hChars, { yPercent: 115, opacity: 0, transformOrigin: "50% 100%" });
+        }
+        var heroPlayed = false;
+        function playHeroTimeline() {
+          if (heroPlayed) return;
+          heroPlayed = true;
+          var tl = window.gsap.timeline();
+          if (hChars.length) {
+            tl.to(hChars, {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.95,
+              stagger: 0.024,
+              ease: "expo.out",
+              clearProps: "transform"
+            }, 0);
+          }
+          var heroFootEls = document.querySelectorAll(".hero-sub, .hero-proof, .hero-cta-row");
+          if (heroFootEls.length) {
+            tl.fromTo(heroFootEls,
+              { y: 22, opacity: 0, letterSpacing: "0.04em" },
+              { y: 0, opacity: 1, letterSpacing: "", duration: 0.85, stagger: 0.09, ease: "power3.out", clearProps: "transform,letterSpacing" },
+              0.28
+            );
+          }
+        }
+        if (document.body.classList.contains("ready")) playHeroTimeline();
+        else addEventListener("hero:ready", playHeroTimeline, { once: true });
+
+        if (!coarse && hChars.length) {
+          var heroSec = document.getElementById("top");
+          if (heroSec) {
+            heroSec.addEventListener("mousemove", function (e) {
+              if (!heroPlayed) return;
+              for (var i = 0; i < hChars.length; i++) {
+                var c = hChars[i], r = c.getBoundingClientRect();
+                var dx = (r.left + r.width / 2) - e.clientX;
+                var dy = (r.top + r.height / 2) - e.clientY;
+                var dist = Math.hypot(dx, dy);
+                if (dist < 95 && dist > 1) {
+                  var push = (1 - dist / 95) * 7;
+                  c.classList.add("disp");
+                  c.style.transform = "translate3d(" + ((dx / dist) * push).toFixed(1) + "px," + ((dy / dist) * push).toFixed(1) + "px,0)";
+                } else if (c.classList.contains("disp")) {
+                  c.style.transform = "";
+                  c.classList.remove("disp");
+                }
+              }
+            }, { passive: true });
+            heroSec.addEventListener("mouseleave", function () {
+              hChars.forEach(function (c) { c.style.transform = ""; c.classList.remove("disp"); });
+            });
+          }
+        }
+      }
+
+      /* Clean scroll-linked Hero parallax (sans vs italic serif differential drift) */
+      var heroLines = document.querySelectorAll(".hero-title .ln");
+      if (heroLines.length) {
+        heroLines.forEach(function (ln, idx) {
+          var isSerifLine = !!ln.querySelector(".serif-accent");
+          window.gsap.to(ln, {
+            xPercent: isSerifLine ? 7 : (idx === 0 ? -4 : -2),
+            yPercent: isSerifLine ? -4 : 0,
+            opacity: isSerifLine ? 0.12 : 0.34,
+            ease: "none",
+            scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+          });
+        });
+      }
+
+      return function () {
+        splits.forEach(function (st) { if (st && st.revert) st.revert(); });
+      };
+    });
+
+    if (innerWidth <= 900) return;
 
     /* Seamless Chapter 01 Emergence out of Hero transition */
     var ch01Head = document.querySelector("#ch-beginning .ch-head-row");
@@ -2871,9 +2997,11 @@
     }
   })();
 
-  /* ---------- Header Auto-Hide on Scroll Down + Frosted Backdrop + Light Adaptation + Chapter Rail ---------- */
+  /* ---------- Header Auto-Hide on Scroll Down + Morphing Nav Pill + Light Adaptation + Chapter Rail ---------- */
   (function () {
     var nav = document.getElementById("siteNav");
+    var navList = document.getElementById("navLinks");
+    var navMorphPill = document.getElementById("navMorphPill");
     var navLinks = Array.prototype.slice.call(document.querySelectorAll("#navLinks a[data-nav]"));
     var drawer = document.getElementById("mobileDrawer");
     var lightSecs = Array.prototype.slice.call(document.querySelectorAll(".light-section"));
@@ -2882,16 +3010,31 @@
     var lastScrollY = window.scrollY;
     var NAV_MAP = { top: "top", "ch-beginning": "ch-beginning", "ch-craft": "ch-beginning", "ch-security": "process", work: "work", lab: "lab", contact: "top" };
 
+    function moveMorphPill(el) {
+      if (!navMorphPill || !navList || !el) return;
+      var lr = navList.getBoundingClientRect();
+      var er = el.getBoundingClientRect();
+      if (!er.width) return;
+      navMorphPill.style.width = (er.width + 18) + "px";
+      navMorphPill.style.transform = "translate3d(" + (er.left - lr.left - 9).toFixed(1) + "px, -50%, 0)";
+      navMorphPill.style.opacity = "1";
+    }
+
+    navLinks.forEach(function (nl) {
+      nl.addEventListener("mouseenter", function () { moveMorphPill(nl); });
+    });
+    if (navList) {
+      navList.addEventListener("mouseleave", function () {
+        var cur = navList.querySelector("a.active") || navLinks[0];
+        if (cur) moveMorphPill(cur);
+      });
+    }
+
     function updateChrome() {
       var y = window.scrollY;
       if (nav) {
         nav.classList.toggle("scrolled", y > 40);
-        var drawerOpen = drawer && drawer.classList.contains("open");
-        if (!drawerOpen && y > 140 && y > lastScrollY + 6) {
-          nav.classList.add("nav-hidden");
-        } else if (y < lastScrollY - 4 || y <= 140 || drawerOpen) {
-          nav.classList.remove("nav-hidden");
-        }
+        nav.classList.remove("nav-hidden");
         lastScrollY = y;
 
         if (lightSecs.length) {
@@ -2911,7 +3054,9 @@
         var activeChap = railLinks[active] ? railLinks[active].getAttribute("data-chapter") : "top";
         var activeNav = NAV_MAP[activeChap] || "top";
         navLinks.forEach(function (nl) {
-          nl.classList.toggle("active", nl.getAttribute("data-nav") === activeNav);
+          var isAct = nl.getAttribute("data-nav") === activeNav;
+          nl.classList.toggle("active", isAct);
+          if (isAct && !(navList && navList.matches(":hover"))) moveMorphPill(nl);
         });
         var docH = document.documentElement.scrollHeight - innerHeight;
         var ratio = docH > 0 ? Math.max(0, Math.min(1, y / docH)) : 0;
@@ -2931,6 +3076,7 @@
       }
     }
     addEventListener("scroll", updateChrome, { passive: true });
+    addEventListener("resize", updateChrome, { passive: true });
     updateChrome();
   })();
 
