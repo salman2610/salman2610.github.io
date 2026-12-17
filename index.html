@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>P. Salmanul Faris — Pentester Who Ships · Security &amp; Full-Stack Engineer</title>
   <meta name="description"
-    content="Penetration tester and full-stack security engineer in Kozhikode, India. I test how real systems fail, then ship the fixes." />
+    content="Penetration tester and full-stack security engineer in Kozhikode, India. I test how production systems fail, then ship the fixes." />
   <link rel="canonical" href="https://salman2610.github.io/" />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%2307070a%27/%3E%3Cpath d=%27M20 30v-6a12 12 0 0 1 24 0v6%27 fill=%27none%27 stroke=%27%23f3efe6%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3Crect x=%2713%27 y=%2729%27 width=%2738%27 height=%2728%27 rx=%278%27 fill=%27%23ff5a26%27/%3E%3Ccircle cx=%2732%27 cy=%2741%27 r=%274%27 fill=%27%2307070a%27/%3E%3C/svg%3E" />
@@ -20,16 +20,16 @@
   <meta property="og:site_name" content="P. Salmanul Faris" />
   <meta property="og:title" content="P. Salmanul Faris — Pentester Who Ships" />
   <meta property="og:description"
-    content="Penetration tester and full-stack security engineer in Kozhikode, India. I test how real systems fail, then ship the fixes." />
+    content="Penetration tester and full-stack security engineer in Kozhikode, India. I test how production systems fail, then ship the fixes." />
   <meta property="og:url" content="https://salman2610.github.io/" />
   <meta property="og:image" content="https://salman2610.github.io/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="P. Salmanul Faris — Pentester Who Ships" />not running
+  <meta name="twitter:title" content="P. Salmanul Faris — Pentester Who Ships" />
 
   <meta name="twitter:description"
-    content="Penetration tester and full-stack security engineer in Kozhikode, India. I test how real systems fail, then ship the fixes." />
+    content="Penetration tester and full-stack security engineer in Kozhikode, India. I test how production systems fail, then ship the fixes." />
   <meta name="twitter:image" content="https://salman2610.github.io/og.png" />
 
   <script
@@ -90,7 +90,6 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <div id="scrollProgress" aria-hidden="true"></div>
-  <div id="grain" aria-hidden="true"></div>
   <canvas id="morphWebgl" aria-hidden="true"></canvas>
   <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
     <defs>
@@ -99,6 +98,29 @@
           result="noise" />
         <feDisplacementMap id="liqDisp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R"
           yChannelSelector="G" />
+      </filter>
+      <!-- Liquid Glass refraction: edge-bezel displacement map + RGB chromatic dispersion -->
+      <filter id="lgDock" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgDockMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="52" xChannelSelector="R" yChannelSelector="G" result="dR" />
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cR" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G" result="dG" />
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cG" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="dB" />
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="cB" />
+        <feBlend in="cR" in2="cG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="cB" mode="screen" />
+      </filter>
+      <filter id="lgBtn" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgBtnMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="30" xChannelSelector="R" yChannelSelector="G" result="dR" />
+        <feColorMatrix in="dR" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cR" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G" result="dG" />
+        <feColorMatrix in="dG" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="cG" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G" result="dB" />
+        <feColorMatrix in="dB" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="cB" />
+        <feBlend in="cR" in2="cG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="cB" mode="screen" />
       </filter>
     </defs>
   </svg>
@@ -141,18 +163,11 @@
     <nav aria-label="Primary navigation">
       <ul class="nav-links" id="navLinks">
         <span class="nav-morph-pill" id="navMorphPill" aria-hidden="true"></span>
-        <li><a href="#top" data-nav="top"><span class="nav-num">01</span> <span class="scr"
-              data-text="Home">Home</span></a></li>
-        <li><a href="#work" data-nav="work"><span class="nav-num">02</span> <span class="scr"
-              data-text="Work">Work</span></a></li>
-        <li><a href="#process" data-nav="process"><span class="nav-num">03</span> <span class="scr"
-              data-text="Process">Process</span></a>
-        </li>
-        <li><a href="#lab" data-nav="lab"><span class="nav-num">04</span> <span class="scr"
-              data-text="Lab">Lab</span></a></li>
-        <li><a href="#ch-beginning" data-nav="ch-beginning"><span class="nav-num">05</span> <span class="scr"
-              data-text="About">About</span></a>
-        </li>
+        <li><a href="#top" data-nav="top"><span class="scr" data-text="Home">Home</span></a></li>
+        <li><a href="#work" data-nav="work"><span class="scr" data-text="Work">Work</span></a></li>
+        <li><a href="#process" data-nav="process"><span class="scr" data-text="Process">Process</span></a></li>
+        <li><a href="#lab" data-nav="lab"><span class="scr" data-text="Lab">Lab</span></a></li>
+        <li><a href="#ch-beginning" data-nav="ch-beginning"><span class="scr" data-text="About">About</span></a></li>
       </ul>
     </nav>
     <div class="nav-tools">
@@ -160,9 +175,9 @@
         aria-pressed="false">SFX OFF</button>
       <button class="nav-pill-btn nav-util-btn" id="cmdkTrigger" type="button"
         aria-label="Open quick navigation palette">⌘K</button>
-      <a class="nav-pill-btn nav-talk-btn magnet" href="#contact">Let's Talk ↗</a>
+      <a class="nav-pill-btn nav-talk-btn magnet" href="#contact">Let's Talk</a>
       <button class="nav-pill-btn nav-menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu"
-        aria-expanded="false" aria-controls="mobileDrawer">MENU</button>
+        aria-expanded="false" aria-controls="mobileDrawer"><span class="mb-lines" aria-hidden="true"><i></i><i></i></span><span class="mb-label">Menu</span></button>
     </div>
   </header>
 
@@ -184,15 +199,15 @@
 
   <!-- CHAPTER INDICATOR RAIL -->
   <aside class="chapter-rail" id="chapterRail" aria-label="Chapter progress">
-    <a href="#top" data-chapter="top"><span class="cr-lbl">00 · Intro</span><span class="cr-dot"></span></a>
-    <a href="#ch-beginning" data-chapter="ch-beginning"><span class="cr-lbl">01 · Beginning</span><span
+    <a href="#top" data-chapter="top"><span class="cr-lbl">Intro</span><span class="cr-dot"></span></a>
+    <a href="#ch-beginning" data-chapter="ch-beginning"><span class="cr-lbl">Beginning</span><span
         class="cr-dot"></span></a>
-    <a href="#ch-craft" data-chapter="ch-craft"><span class="cr-lbl">02 · Craft</span><span class="cr-dot"></span></a>
-    <a href="#ch-security" data-chapter="ch-security"><span class="cr-lbl">03 · Security</span><span
+    <a href="#ch-craft" data-chapter="ch-craft"><span class="cr-lbl">Craft</span><span class="cr-dot"></span></a>
+    <a href="#ch-security" data-chapter="ch-security"><span class="cr-lbl">Security</span><span
         class="cr-dot"></span></a>
-    <a href="#work" data-chapter="work"><span class="cr-lbl">04 · Builder</span><span class="cr-dot"></span></a>
-    <a href="#lab" data-chapter="lab"><span class="cr-lbl">05 · Lab</span><span class="cr-dot"></span></a>
-    <a href="#contact" data-chapter="contact"><span class="cr-lbl">06 · Next</span><span class="cr-dot"></span></a>
+    <a href="#work" data-chapter="work"><span class="cr-lbl">Builder</span><span class="cr-dot"></span></a>
+    <a href="#lab" data-chapter="lab"><span class="cr-lbl">Lab</span><span class="cr-dot"></span></a>
+    <a href="#contact" data-chapter="contact"><span class="cr-lbl">Next</span><span class="cr-dot"></span></a>
   </aside>
 
   <!-- COMMAND PALETTE -->
@@ -228,6 +243,8 @@
     <img id="cxLbImg" alt="" />
   </div>
 
+  <button type="button" class="back-top-float lg-glass-btn magnet" id="backToTop" aria-label="Back to top">Back to Top</button>
+
   <main id="main-content">
 
     <!-- ======================================================================
@@ -251,20 +268,19 @@
 
       <div class="hero-bottom">
         <div class="hero-foot">
-          <p class="hero-sub">I test how real systems fail, then ship the fixes.</p>
-          <p class="hero-proof">4 flagship security tools · 8 shipped systems · OWASP VAPT</p>
+          <p class="hero-sub">I test how production systems fail, then ship the fixes.</p>
+          <p class="hero-proof">OWASP Web, API &amp; Android VAPT, full-stack security tooling</p>
           <div class="hero-cta-row">
             <a class="btn-ed primary btn-kinetic magnet" href="#ch-security" data-cursor="SIM">
               <span class="btn-roll" data-text="Explore Security Work"><span>Explore Security Work</span></span>
-              <span class="arr" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
         <div class="hero-bar-right">
           <button class="vault-status magnet" id="vaultStatus" type="button" aria-pressed="false" data-cursor="UNLOCK">
-            <span>Private Research</span>
+            <span>Pulse Signal</span>
           </button>
-          <span class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">SCROLL ↓</span>
+          <span class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">SCROLL</span>
         </div>
       </div>
     </section>
@@ -275,7 +291,7 @@
     <section class="ch-beginning" id="ch-beginning" aria-labelledby="ch01-heading">
       <div class="ch-head-row">
         <div>
-          <h2 class="h2" id="ch01-heading">A Curious Mind<br />with a <span class="serif-it">Physics Lens.</span></h2>
+          <h2 class="h2" id="ch01-heading">A Curious Mind<br />with a Physics Lens.</h2>
         </div>
       </div>
 
@@ -313,11 +329,10 @@
     <!-- ======================================================================
        CHAPTER 02 — THE CRAFT (WARM PAPER CONTRAST)
        ====================================================================== -->
-    <section class="ch-craft light-section" id="ch-craft" aria-labelledby="ch02-heading">
+    <section class="ch-craft" id="ch-craft" aria-labelledby="ch02-heading">
       <div class="craft-inner">
         <div class="craft-statement">
-          <h2 class="craft-headline" id="ch02-heading">Typography, shaders &amp;<br /><span class="serif-it">backend
-              defense.</span></h2>
+          <h2 class="craft-headline" id="ch02-heading">Typography, shaders &amp;<br />backend defense.</h2>
           <p class="craft-copy">Testing other people's software for a living changes what you ship of your own. I treat
             typography, motion, shaders, and backend architecture as one continuous craft — where visual clarity and
             defensive engineering reinforce each other.</p>
@@ -341,13 +356,13 @@
             <span class="p-num">02.2</span>
             <h3>Security by Architecture</h3>
             <p>Strict CSP, zero unnecessary third-party exposure, SSRF and DNS-rebinding guards, and auth flows designed
-              to survive real probing.</p>
+              to survive active probing.</p>
           </article>
           <article class="craft-pillar">
-            <span class="p-num">02.3</span>
+            <span class="p-num">03</span>
             <h3>End-to-End Products</h3>
             <p>From PostgreSQL schemas and FastAPI workers to Next.js dashboards and offline cryptographic CLIs — built
-              to be operated in the real world.</p>
+              to be operated in production.</p>
           </article>
         </div>
       </div>
@@ -360,7 +375,7 @@
       <div class="security-intro">
         <div class="ch-head-row">
           <div>
-            <h2 class="h2" id="ch03-heading">Breaking systems<br />to <span class="serif-it">harden</span> them.</h2>
+            <h2 class="h2" id="ch03-heading">Breaking systems<br />to harden them.</h2>
           </div>
         </div>
         <div class="security-intro-grid">
@@ -382,11 +397,11 @@
                   an API behind it. Nothing looks wrong — until you measure what is actually exposed.</span></p>
               <p class="story-line step" data-i="1"><b>01 · Recon.</b><span>Asset discovery, subdomain enumeration, open
                   ports and technology fingerprinting before touching a single form.</span></p>
-              <p class="story-line step" data-i="2"><b>02 · Map.</b><span>Attack-surface mapping and threat modelling —
-                  38 routes, 9 forms, trust boundaries ranked by real business impact.</span></p>
-              <p class="story-line step" data-i="3"><b>03 · Test &amp; Enumerate.</b><span>Manual and tool-assisted
+              <p class="story-line step" data-i="2"><b>Map.</b><span>Attack-surface mapping and threat modelling —
+                  38 routes, 9 forms, trust boundaries ranked by business impact.</span></p>
+              <p class="story-line step" data-i="3"><b>Test &amp; Enumerate.</b><span>Manual and tool-assisted
                   probing against OWASP Top 10 — uncovering hidden endpoints and an unparameterized query.</span></p>
-              <p class="story-line step" data-i="4"><b>04 · Exploit.</b><span>Validating real impact safely, in scope,
+              <p class="story-line step" data-i="4"><b>Exploit.</b><span>Validating impact safely, in scope,
                   read-only, with reproducible evidence — never just a noisy scanner alert.</span></p>
               <p class="story-line step" data-i="5"><b>05 · Report.</b><span>CVSS v3.1 scored, CWE/OWASP mapped, with
                   exact reproduction steps and code-level remediation your team can ship immediately.</span></p>
@@ -470,12 +485,12 @@
       <div class="work-intro">
         <div class="ch-head-row">
           <div>
-            <h2 class="h2" id="ch04-heading">Selected Systems<br />&amp; <span class="serif-it">Tooling.</span></h2>
+            <h2 class="h2" id="ch04-heading">Selected Systems<br />&amp; Tooling.</h2>
           </div>
         </div>
         <div class="work-intro-grid">
           <p>Security platforms, verification engines, AI tooling, and reliability systems built end to end. Toggle
-            between artwork and real product interfaces, or open the full architectural case studies.</p>
+            between artwork and live product interfaces, or open the full architectural case studies.</p>
           <span class="mono-label" style="justify-self:end">08 SHIPPED &amp; ACTIVE SYSTEMS</span>
         </div>
       </div>
@@ -495,13 +510,13 @@
         <img id="spotBg" src="assets/img/art-07.webp" alt="" aria-hidden="true" draggable="false" loading="lazy" />
         <div class="spotlight-veil" aria-hidden="true"></div>
         <div class="spotlight-inner">
-          <h3 class="display spot-title">Purple<br /><span class="serif-it" style="color:var(--ember)">Team.</span></h3>
-          <p class="spot-desc">A real-time threat-hunting dashboard mapped to MITRE ATT&amp;CK — live system telemetry
+          <h3 class="display spot-title">Purple<br />Team.</h3>
+          <p class="spot-desc">A live threat-hunting dashboard mapped to MITRE ATT&amp;CK — streaming system telemetry
             on a FastAPI backend, surfaced through a React front end built to be read at a glance during an incident.
           </p>
           <div class="cs-actions">
             <a class="btn-ed primary magnet" href="https://github.com/salman2610/PurpleTeam-Project" target="_blank"
-              rel="noopener noreferrer" data-cursor="REPO">View on GitHub →</a>
+              rel="noopener noreferrer" data-cursor="REPO">View on GitHub</a>
           </div>
         </div>
       </article>
@@ -510,8 +525,7 @@
       <div class="work-archive">
         <div class="archive-head">
           <div>
-            <h3 class="h2" style="font-size:clamp(1.6rem,3.6vw,3rem)">Scanners &amp; <span
-                class="serif-it">Pipelines.</span></h3>
+            <h3 class="h2" style="font-size:clamp(1.6rem,3.6vw,3rem)">Scanners &amp; Pipelines.</h3>
           </div>
           <span class="mono-label">CLICK ANY ROW FOR DETAILS</span>
         </div>
@@ -527,7 +541,7 @@
       <div class="lab-caps" id="capabilities">
         <div class="ch-head-row">
           <div>
-            <h2 class="h2" id="ch05-heading">AI Tooling, Security<br /><span class="serif-it">R&amp;D</span> &amp; Automation.</h2>
+            <h2 class="h2" id="ch05-heading">AI Tooling, Security<br />R&amp;D &amp; Automation.</h2>
           </div>
         </div>
 
@@ -541,7 +555,7 @@
       </div>
 
       <!-- ATTACK SURFACE (WARM PAPER CONTRAST) -->
-      <div class="as-sec light-section" id="attack-surface">
+      <div class="as-sec" id="attack-surface">
         <div class="as-head">
           <h2 class="h2">Attack surface</h2>
           <p>Where I look first, roughly in order of how often it pays off. Select any surface to inspect what is
@@ -659,22 +673,22 @@
       <div class="journal" id="notes">
         <div class="journal-head">
           <h2 class="h2">Write-ups</h2>
-          <p>Dispatches from real engagements and engineering builds.</p>
+          <p>Dispatches from field engagements and engineering builds.</p>
         </div>
         <a class="jrow"
           href="https://medium.com/@salmanulfariss642/building-a-real-time-server-monitoring-threat-detection-system-purple-agent-0fcb8452eece"
           target="_blank" rel="noopener noreferrer" data-cursor="READ">
           <span class="jt scr"
-            data-text="Building Purple Agent: real-time server monitoring &amp; threat detection">Building Purple Agent:
-            real-time server monitoring &amp; threat detection</span>
-          <span class="jd">Medium ↗</span>
+            data-text="Building Purple Agent: live server monitoring &amp; threat detection">Building Purple Agent:
+            live server monitoring &amp; threat detection</span>
+          <span class="jd">Medium</span>
         </a>
         <a class="jrow"
           href="https://medium.com/@salmanulfariss642/from-a-simple-api-test-to-full-server-access-a-real-world-vapt-case-study-redacted-8047a3e18491"
           target="_blank" rel="noopener noreferrer" data-cursor="READ">
           <span class="jt scr" data-text="From an API test to full server access: a VAPT case study">From an API test to
             full server access: a VAPT case study</span>
-          <span class="jd">Medium ↗</span>
+          <span class="jd">Medium</span>
         </a>
         <div class="j-preview" id="jPreview" aria-hidden="true"><img id="jPreviewImg" alt="" /></div>
       </div>
@@ -695,19 +709,20 @@
     <section class="contact" id="contact" aria-labelledby="contact-heading">
 
       <div class="sysstatus">
-        <span class="sys-dot" aria-hidden="true"></span>
         <span class="sys-avail">AVAILABLE</span>
         <span class="sys-desc">— Accepting security assessments, VAPT, security engineering &amp; selected
           builds.</span>
       </div>
 
-      <h2 class="contact-headline" id="contact-heading">Available for<br /><span class="serif-it">security</span> &amp;
+      <h2 class="contact-headline" id="contact-heading">Available for<br />security &amp;
         builds.</h2>
 
       <div class="email-actions">
         <a href="mailto:salmanulfariss642@gmail.com" class="email-pill magnet" data-cursor="EMAIL">
           <span class="scr" data-text="salmanulfariss642@gmail.com">salmanulfariss642@gmail.com</span>
         </a>
+        <a href="https://wa.me/919962726106" target="_blank" rel="noopener noreferrer"
+          class="btn-ed lg-glass-btn wa-btn magnet" data-cursor="CHAT">Connect on WhatsApp</a>
         <button type="button" class="copy-email-btn magnet" id="copyEmailBtn"
           aria-label="Copy email address to clipboard">Copy email</button>
       </div>
@@ -760,6 +775,7 @@
       <footer class="foot">
         <span>© 2026 P. Salmanul Faris</span>
         <span>Built in the browser · Zero third-party requests</span>
+        <button type="button" class="btn-ed lg-glass-btn" id="footerBackTop">Back to Top</button>
       </footer>
     </section>
 

@@ -259,7 +259,7 @@
       acc: "#8b6cff",
       y: "Active",
       tag: "Python · systemd · JWT auth · PyTorch",
-      metrics: ["4 severity levels", "PyTorch LSTM", "Real-time WebSocket"],
+      metrics: ["4 severity levels", "PyTorch LSTM", "Live WebSocket"],
       arch: ["Deploy Agent", "Stream JWT", "LSTM Predict", "SRE Alert"],
       stack: ["React 18", "FastAPI", "PyTorch LSTM", "WebSockets", "systemd", "JWT"],
       url: "https://purple-agent-omega.vercel.app/",
@@ -327,7 +327,7 @@
       tag: "Python · MITRE ATT&CK · React",
       url: "https://github.com/salman2610/PurpleTeam-Project",
       github: "https://github.com/salman2610/PurpleTeam-Project",
-      desc: "A real-time threat-hunting dashboard mapped to MITRE ATT&CK — live system telemetry on a FastAPI backend, surfaced through a React front end built to be read at a glance during an incident."
+      desc: "A live threat-hunting dashboard mapped to MITRE ATT&CK — streaming system telemetry on a FastAPI backend, surfaced through a React front end built to be read at a glance during an incident."
     }
   ];
 
@@ -637,7 +637,9 @@
       drawer.classList.toggle("open", open);
       drawer.setAttribute("aria-hidden", open ? "false" : "true");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "CLOSE" : "MENU";
+      var lbl = btn.querySelector(".mb-label");
+      if (lbl) lbl.textContent = open ? "Close" : "Menu";
+      else btn.textContent = open ? "CLOSE" : "MENU";
       document.body.classList.toggle("locked", open);
       if (lenis) open ? lenis.stop() : lenis.start();
     }
@@ -1286,7 +1288,7 @@
         art.className = "case-spread" + (layoutCls ? " " + layoutCls : "");
         art.style.setProperty("--cs-acc", p.acc || "#ff5a26");
 
-        var stackHtml = (p.stack || []).map(function (s) { return "<li>" + s + "</li>"; }).join("");
+        var stackHtml = (p.stack || []).slice(0, 4).map(function (s) { return "<li>" + s + "</li>"; }).join("");
         var metricsHtml = (p.metrics && p.metrics.length)
           ? '<div class="cs-metrics">' + p.metrics.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div>"
           : "";
@@ -1296,11 +1298,7 @@
             "</div>"
           : metricsHtml;
         var logoHtml = p.logo ? '<img class="cs-logo" src="' + p.logo + '" alt="" loading="lazy" />' : "";
-        var verdictHtml = i === 3
-          ? '<div class="cs-verdict-strip" aria-label="Five ProofLayer verdicts">' +
-            VERDICTS.map(function (v) { return '<code style="--vc:' + v.c + '">' + v.k + "</code>"; }).join("") +
-            "</div>"
-          : "";
+        var verdictHtml = "";
         var floatUiHtml = "";
         var uiToggleHtml = p.ui
           ? '<div class="cs-view-bar"><span>LIVE PRODUCT INTERFACE</span><div class="cs-toggle-group">' +
@@ -1322,8 +1320,8 @@
                 '<p class="cs-desc">' + p.desc + '</p>' +
                 '<ul class="cs-stack">' + stackHtml + '</ul>' +
                 '<div class="cs-actions">' +
-                  (p.cs ? '<a class="btn-ed primary magnet" href="' + p.cs + '" data-cursor="STUDY">Read Case Study →</a>' : "") +
-                  (p.url ? '<a class="btn-ed magnet" href="' + p.url + '" target="_blank" rel="noopener noreferrer" data-cursor="LIVE">View Live ↗</a>' : "") +
+                  (p.cs ? '<a class="btn-ed primary magnet" href="' + p.cs + '" data-cursor="STUDY">Read Case Study</a>' : "") +
+                  (p.url ? '<a class="btn-ed magnet" href="' + p.url + '" target="_blank" rel="noopener noreferrer" data-cursor="LIVE">View Live</a>' : "") +
                   (p.github ? '<a class="btn-ed magnet" href="' + p.github + '" target="_blank" rel="noopener noreferrer" data-cursor="REPO">GitHub</a>' : "") +
                 '</div>' +
               '</div>' +
@@ -1337,8 +1335,8 @@
               verdictHtml +
               '<ul class="cs-stack">' + stackHtml + '</ul>' +
               '<div class="cs-actions">' +
-                (p.cs ? '<a class="btn-ed primary magnet" href="' + p.cs + '" data-cursor="STUDY">Read Case Study →</a>' : "") +
-                (p.url ? '<a class="btn-ed magnet" href="' + p.url + '" target="_blank" rel="noopener noreferrer" data-cursor="LIVE">View Live ↗</a>' : "") +
+                (p.cs ? '<a class="btn-ed primary magnet" href="' + p.cs + '" data-cursor="STUDY">Read Case Study</a>' : "") +
+                (p.url ? '<a class="btn-ed magnet" href="' + p.url + '" target="_blank" rel="noopener noreferrer" data-cursor="LIVE">View Live</a>' : "") +
                 (p.github ? '<a class="btn-ed magnet" href="' + p.github + '" target="_blank" rel="noopener noreferrer" data-cursor="REPO">GitHub</a>' : "") +
               '</div>' +
             '</div>';
@@ -1588,8 +1586,8 @@
         var b = document.createElement("button");
         b.className = "as-bar";
         b.type = "button";
-        b.style.setProperty("--w", s.pct + "%");
-        b.innerHTML = '<span class="as-label">' + s.n + '</span><span class="as-track"><span class="as-fill"></span></span><span class="as-pct">' + s.pct + "%</span>";
+        b.style.setProperty("--w", Math.round((s.items.length / 6) * 100) + "%");
+        b.innerHTML = '<span class="as-label">' + s.n + '</span><span class="as-track"><span class="as-fill"></span></span><span class="as-pct">' + s.items.length + " vectors</span>";
         function select() {
           Array.prototype.forEach.call(barsEl.children, function (x) { x.classList.remove("active"); });
           b.classList.add("active");
@@ -2115,144 +2113,56 @@
     var sMesh = new T.Group();
     sGroup.add(sMesh);
 
-    /* 1. Central Beveled Extruded Hexagonal Anodized Titanium Chassis */
-    function makeHexShape(r) {
-      var sh = new T.Shape();
-      for (var k = 0; k < 6; k++) {
-        var a = (k / 6) * Math.PI * 2 + Math.PI / 6;
-        var x = Math.cos(a) * r, y = Math.sin(a) * r;
-        if (k === 0) sh.moveTo(x, y); else sh.lineTo(x, y);
-      }
-      sh.closePath();
-      return sh;
-    }
-    var hexGeo = new T.ExtrudeGeometry(makeHexShape(0.86), {
-      depth: 0.24,
-      bevelEnabled: true,
-      bevelThickness: 0.085,
-      bevelSize: 0.068,
-      bevelSegments: 6
-    });
-    hexGeo.translate(0, 0, -0.12);
-    var hexCore = new T.Mesh(hexGeo, titaniumMat);
-    sMesh.add(hexCore);
-
-    var hexEdges = new T.LineSegments(
-      new T.EdgesGeometry(hexGeo, 18),
-      new T.LineBasicMaterial({ color: 0xd6d0c4, transparent: true, opacity: 0.26 })
-    );
-    sMesh.add(hexEdges);
-
-    /* Interlocking 6-Plate Armor Perimeter + Radial Struts */
-    var armorPlates = [];
-    var plateShape = new T.Shape();
-    plateShape.moveTo(-0.42, 0.94);
-    plateShape.lineTo(0.42, 0.94);
-    plateShape.lineTo(0.56, 1.24);
-    plateShape.lineTo(-0.56, 1.24);
-    plateShape.closePath();
-    var plateGeo = new T.ExtrudeGeometry(plateShape, {
-      depth: 0.14,
-      bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.032,
-      bevelSegments: 4
-    });
-    plateGeo.translate(0, 0, -0.07);
-    var plateEdgeGeo = new T.EdgesGeometry(plateGeo, 22);
-    var plateEdgeMat = new T.LineBasicMaterial({ color: 0xd6d0c4, transparent: true, opacity: 0.22 });
-    var strutGeo = new T.BoxGeometry(0.045, 0.36, 0.09);
-    for (var api = 0; api < 6; api++) {
-      var pWrap = new T.Group();
-      var pAng = (api / 6) * Math.PI * 2 + Math.PI / 6;
-      pWrap.rotation.z = pAng - Math.PI / 2;
-      var pMesh = new T.Mesh(plateGeo, brushedMat);
-      var pEdge = new T.LineSegments(plateEdgeGeo, plateEdgeMat);
-      var pStrut = new T.Mesh(strutGeo, chromeEdgeMat);
-      pStrut.position.set(0, 0.92, -0.04);
-      pWrap.add(pMesh, pEdge, pStrut);
-      sMesh.add(pWrap);
-      armorPlates.push({ grp: pWrap, ang: pAng });
-    }
-
-    /* Chamfered mirror-chrome inner hex bezel */
-    var innerBezel = new T.Mesh(new T.TorusGeometry(0.58, 0.036, 20, 6), chromeEdgeMat);
-    innerBezel.rotation.z = Math.PI / 6;
-    innerBezel.position.z = 0.19;
-    sMesh.add(innerBezel);
-
-    /* Recessed Dark Optical Chamber + Breathing Aperture GLSL Cryptographic Iris */
-    var irisMat = new T.ShaderMaterial({
+    /* Crisp Ultrasonic Wave Interference Field (no blurry orb behind hero) */
+    var waveMat = new T.ShaderMaterial({
       transparent: true,
-      uniforms: { uTime: { value: 0 }, uUnlock: { value: 0 } },
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uMouse: { value: new T.Vector2(0, 0) },
+        uProbe: { value: 0 },
+        uUnlock: { value: 0 },
+        uPulse: { value: 0 },
+        uOpacity: { value: 1 }
+      },
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
       fragmentShader: [
-        "precision highp float; varying vec2 vUv; uniform float uTime; uniform float uUnlock;",
+        "precision highp float;",
+        "varying vec2 vUv;",
+        "uniform float uTime; uniform vec2 uMouse; uniform float uProbe; uniform float uUnlock; uniform float uPulse; uniform float uOpacity;",
         "void main(){",
-        "  vec2 p = (vUv - 0.5) * 2.0;",
-        "  float d = length(p);",
-        "  float ang = atan(p.y, p.x);",
-        "  float breathe = 0.035 * sin(uTime * 1.45) + uUnlock * 0.09;",
-        "  float ring1 = exp(-pow((d - (0.71 + breathe)) * 20.0, 2.0));",
-        "  float ring2 = exp(-pow((d - (0.43 + breathe * 0.6)) * 24.0, 2.0)) * (0.58 + 0.42 * sin(ang * 6.0 - uTime * 2.0));",
-        "  float scan = exp(-pow((d - fract(uTime * 0.28) * 0.88) * 16.0, 2.0)) * 0.32;",
-        "  float coreGlow = exp(-d * d * 5.2) * (0.42 + 0.14 * sin(uTime * 2.2));",
+        "  vec2 p = (vUv - 0.5) * 4.4;",
+        "  float r = length(p);",
+        "  float dProbe = length(p - uMouse);",
+        "  float w1 = sin(r * 13.0 - uTime * 2.2);",
+        "  float w2 = sin(dProbe * 16.0 - uTime * 3.6) * exp(-dProbe * 0.55) * (0.55 + uProbe * 0.95 + uPulse * 0.9);",
+        "  float interf = (w1 + w2) * 0.5;",
+        "  float rings = smoothstep(0.76, 0.98, abs(interf));",
+        "  float falloff = smoothstep(2.2, 1.5, r);",
+        "  vec3 bone = vec3(0.95, 0.93, 0.88);",
         "  vec3 ember = vec3(1.0, 0.36, 0.14);",
         "  vec3 mint = vec3(0.22, 0.85, 0.66);",
         "  vec3 accent = mix(ember, mint, uUnlock);",
-        "  vec3 warm = vec3(1.0, 0.90, 0.78);",
-        "  vec3 col = vec3(0.025, 0.022, 0.035) + mix(accent, warm, ring1 * 0.55) * (ring1 * 1.1 + ring2 * 0.85 + scan + coreGlow);",
-        "  float mask = smoothstep(0.98, 0.88, d);",
-        "  gl_FragColor = vec4(col, mask);",
+        "  vec3 col = mix(bone * 0.42, accent, clamp(uPulse * 0.7 + abs(w2) * 0.75, 0.0, 1.0));",
+        "  float alpha = rings * 0.48 * falloff * uOpacity;",
+        "  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.88));",
         "}"
       ].join("\n")
     });
-    var irisDisc = new T.Mesh(new T.CircleGeometry(0.46, 48), irisMat);
-    irisDisc.position.z = 0.205;
-    sMesh.add(irisDisc);
+    var wavePlane = new T.Mesh(new T.PlaneGeometry(5.6, 5.6), waveMat);
+    wavePlane.position.z = -0.35;
+    sMesh.add(wavePlane);
 
-    /* Minimalist Dark-Obsidian Recessed Keyhole Silhouette */
-    var darkCoreMat = new T.MeshStandardMaterial({ color: 0x050508, roughness: 0.35, metalness: 0.7 });
-    var khTop = new T.Mesh(new T.CylinderGeometry(0.082, 0.082, 0.04, 24), darkCoreMat);
-    khTop.rotation.x = Math.PI / 2;
-    khTop.position.set(0, 0.065, 0.215);
-    var khSlot = new T.Mesh(new T.BoxGeometry(0.058, 0.19, 0.04), darkCoreMat);
-    khSlot.position.set(0, -0.065, 0.215);
-    sMesh.add(khTop, khSlot);
-
-    /* 2. Circular Machined Titanium Arcs & Measurement Bezel */
-    var dialOuter = new T.Group();
-    var vaultArcs = [];
-    var arcSpeeds = [0.14, -0.09, 0.21];
-    for (var seg = 0; seg < 3; seg++) {
-      var aWrap = new T.Group();
-      var baseRot = seg * ((Math.PI * 2) / 3);
-      aWrap.rotation.z = baseRot;
-      var arc = new T.Mesh(new T.TorusGeometry(1.34, 0.048, 22, 64, Math.PI * 0.48), brushedMat);
-      var arcTrim = new T.Mesh(new T.TorusGeometry(1.39, 0.008, 10, 64, Math.PI * 0.48), chromeEdgeMat);
-      aWrap.add(arc, arcTrim);
-      dialOuter.add(aWrap);
-      vaultArcs.push({ grp: aWrap, baseRot: baseRot, speed: arcSpeeds[seg], ang: baseRot + Math.PI * 0.24 });
-    }
-    var tickRing = new T.Group();
-    var tickGeo = new T.BoxGeometry(0.012, 0.095, 0.018);
-    var majorTickGeo = new T.BoxGeometry(0.018, 0.15, 0.022);
-    for (var tk = 0; tk < 48; tk++) {
-      var ta = (tk / 48) * Math.PI * 2;
-      var isMajor = tk % 8 === 0;
-      var tick = new T.Mesh(isMajor ? majorTickGeo : tickGeo, boneLineMat);
-      tick.position.set(Math.cos(ta) * 1.58, Math.sin(ta) * 1.58, 0);
-      tick.rotation.z = ta - Math.PI / 2;
-      tickRing.add(tick);
-    }
-    dialOuter.add(tickRing);
-    sMesh.add(dialOuter);
-
-    /* 3. Counter-Rotating Hairline Orbital Rings */
+    /* Subtle expanding interferometry wave rings pulsing directly from the S */
     var sWire = new T.Group();
-    var fineOrbit1 = new T.Mesh(new T.TorusGeometry(1.84, 0.006, 8, 128), boneLineMat);
-    var fineOrbit2 = new T.Mesh(new T.TorusGeometry(1.12, 0.011, 8, 96, Math.PI * 1.25), boneLineMat);
-    sWire.add(fineOrbit1, fineOrbit2);
+    var pulseRings = [];
+    for (var pri = 0; pri < 3; pri++) {
+      var pRingMat = new T.MeshBasicMaterial({ color: pri === 0 ? 0xff5a26 : 0xf3efe6, transparent: true, opacity: 0.24, blending: T.AdditiveBlending, depthWrite: false });
+      var pRingMesh = new T.Mesh(new T.TorusGeometry(1.45, 0.008, 8, 128), pRingMat);
+      sWire.add(pRingMesh);
+      pulseRings.push({ mesh: pRingMesh, mat: pRingMat, offset: pri / 3 });
+    }
     sGroup.add(sWire);
 
     /* 4. Stationary Interactive Particle Field (ambient float + spring-displacement around cursor) */
@@ -2294,73 +2204,40 @@
     var bgStars = new T.Points(bgGeo, bgMat);
     scene.add(bgStars);
 
-    /* 4. Volumetric Atmospheric Studio Backlight */
-    var sHaloMat = new T.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: T.AdditiveBlending,
-      uniforms: { uOpacity: { value: 0.85 }, uUnlock: { value: 0 } },
-      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: [
-        "precision highp float; varying vec2 vUv; uniform float uOpacity; uniform float uUnlock;",
-        "void main(){",
-        "  vec2 p = vUv - 0.5; float d = length(p);",
-        "  float bloom = exp(-d * d * 8.0) * 0.44;",
-        "  float core = exp(-d * d * 24.0) * 0.24;",
-        "  float hBeam = exp(-abs(p.y) * 48.0) * exp(-abs(p.x) * 4.2) * 0.28;",
-        "  vec3 ember = vec3(1.0, 0.34, 0.12);",
-        "  vec3 mint = vec3(0.22, 0.85, 0.66);",
-        "  vec3 col = mix(mix(ember, mint, uUnlock * 0.65), vec3(1.0, 0.86, 0.72), clamp(core * 2.0 + hBeam, 0.0, 1.0));",
-        "  gl_FragColor = vec4(col, (bloom + core + hBeam) * smoothstep(0.5, 0.18, d) * uOpacity);",
-        "}"
-      ].join("\n")
-    });
-    var sHalo = new T.Mesh(new T.PlaneGeometry(6.2, 6.2), sHaloMat);
-    sHalo.position.z = -1.25;
-    sGroup.add(sHalo);
+    var sHaloMat = { uniforms: { uOpacity: { value: 0 }, uUnlock: { value: 0 } } };
 
-    var N = small ? 480 : weak ? 820 : 1400;
+    var N = small ? 960 : weak ? 1600 : 2800;
 
-    /* Sculpted Double-Ribbon Architectural S-Monogram */
+    /* Bold Sculpted S-Monogram (thick, unmistakable S stroke) */
     var sPts = (function () {
-      var C = 260, off = document.createElement("canvas");
+      var C = 280, off = document.createElement("canvas");
       off.width = C; off.height = C;
       var og = off.getContext("2d");
-      /* Outer sculptural S ribbon */
       og.strokeStyle = "#fff";
-      og.lineWidth = 28;
-      og.lineCap = "butt";
-      og.lineJoin = "miter";
+      og.lineWidth = 44;
+      og.lineCap = "round";
+      og.lineJoin = "round";
       og.beginPath();
-      og.moveTo(188, 52);
-      og.bezierCurveTo(156, 12, 66, 16, 64, 72);
-      og.bezierCurveTo(62, 122, 194, 114, 194, 174);
-      og.bezierCurveTo(194, 232, 88, 236, 56, 192);
-      og.stroke();
-      /* Inner carved negative-space channel for distinctive monogram feel */
-      og.globalCompositeOperation = "destination-out";
-      og.lineWidth = 7;
-      og.beginPath();
-      og.moveTo(184, 54);
-      og.bezierCurveTo(154, 18, 72, 22, 70, 72);
-      og.bezierCurveTo(68, 116, 188, 110, 188, 174);
-      og.bezierCurveTo(188, 224, 92, 228, 62, 188);
+      og.moveTo(200, 62);
+      og.bezierCurveTo(168, 20, 68, 24, 68, 82);
+      og.bezierCurveTo(68, 134, 212, 126, 212, 192);
+      og.bezierCurveTo(212, 246, 98, 252, 66, 206);
       og.stroke();
 
       var data = og.getImageData(0, 0, C, C).data, spots = [];
       for (var y = 0; y < C; y += 2) {
         for (var x = 0; x < C; x += 2) {
-          if (data[(y * C + x) * 4 + 3] > 110) {
-            spots.push([(x / C - 0.5) * 3.85, -(y / C - 0.5) * 3.85]);
+          if (data[(y * C + x) * 4 + 3] > 100) {
+            spots.push([(x / C - 0.5) * 3.9, -(y / C - 0.5) * 3.9]);
           }
         }
       }
       var out = new Float32Array(N * 3);
       for (var i = 0; i < N; i++) {
-        var sp = spots.length ? spots[(i * 23) % spots.length] : [0, 0];
-        out[i * 3] = sp[0] + (Math.random() - 0.5) * 0.03;
-        out[i * 3 + 1] = sp[1] + (Math.random() - 0.5) * 0.03;
-        out[i * 3 + 2] = (Math.random() - 0.5) * 0.28;
+        var sp = spots.length ? spots[(i * 19) % spots.length] : [0, 0];
+        out[i * 3] = sp[0] + (Math.random() - 0.5) * 0.04;
+        out[i * 3 + 1] = sp[1] + (Math.random() - 0.5) * 0.04;
+        out[i * 3 + 2] = (Math.random() - 0.5) * 0.24;
       }
       return out;
     })();
@@ -2396,14 +2273,21 @@
 
     for (var i = 0; i < N; i++) {
       seeds[i] = Math.random() * 6.283;
-      sizes[i] = 1.8 + Math.random() * 2.4;
+      sizes[i] = 2.6 + Math.random() * 2.8;
 
-      /* Hero: Precision Circular Radar / Orbital Dust Ring around the Vault */
-      var oAng = (i / N) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
-      var oRad = 1.68 + Math.random() * 0.95;
-      tOrbital[i * 3] = Math.cos(oAng) * oRad;
-      tOrbital[i * 3 + 1] = Math.sin(oAng) * oRad + (innerWidth > 900 ? 0.0 : 0.22);
-      tOrbital[i * 3 + 2] = (Math.random() - 0.5) * 0.9;
+      /* Hero: Thick Particle S emerging out of Ultrasonic Wave Rings */
+      if (i < N * 0.88) {
+        tOrbital[i * 3] = sPts[i * 3] * 0.92;
+        tOrbital[i * 3 + 1] = sPts[i * 3 + 1] * 0.92 + (innerWidth > 900 ? 0.0 : 0.22);
+        tOrbital[i * 3 + 2] = sPts[i * 3 + 2] * 0.92;
+      } else {
+        var oRing = i % 2;
+        var oAng = (i / N) * Math.PI * 2 * 5 + oRing * 0.7;
+        var oRad = oRing === 0 ? 1.56 : 2.02;
+        tOrbital[i * 3] = Math.cos(oAng) * oRad;
+        tOrbital[i * 3 + 1] = Math.sin(oAng) * oRad + (innerWidth > 900 ? 0.0 : 0.22);
+        tOrbital[i * 3 + 2] = Math.sin(oAng * 2 + oRing) * 0.12;
+      }
 
       curPos[i * 3] = tOrbital[i * 3] + (innerWidth > 900 ? 1.78 : 0);
       curPos[i * 3 + 1] = tOrbital[i * 3 + 1];
@@ -2436,7 +2320,8 @@
       tField[i * 3 + 1] = (Math.random() - 0.5) * 7.5;
       tField[i * 3 + 2] = (Math.random() - 0.5) * 4.0 - 1.8;
 
-      var pick = i % 4 === 0 ? cEmber : i % 13 === 0 ? cViolet : cBone;
+      var isLeadEdge = (sPts[i * 3] > 0.18 || (i % 5 === 0));
+      var pick = isLeadEdge ? cEmber : cBone;
       colors[i * 3] = pick.r; colors[i * 3 + 1] = pick.g; colors[i * 3 + 2] = pick.b;
     }
 
@@ -2457,7 +2342,7 @@
         "void main(){",
         "  vColor = color;",
         "  vec4 mv = modelViewMatrix * vec4(position, 1.0);",
-        "  gl_PointSize = clamp(aSize * (7.2 / max(1.0, -mv.z)), 2.2, 6.8);",
+        "  gl_PointSize = clamp(aSize * (9.0 / max(1.0, -mv.z)), 2.8, 8.8);",
         "  gl_Position = projectionMatrix * mv;",
         "}"
       ].join("\n"),
@@ -2567,7 +2452,7 @@
         vaultStatus.classList.toggle("unlocked", vaultUnlocked);
         vaultStatus.setAttribute("aria-pressed", vaultUnlocked ? "true" : "false");
         if (vaultStatusText) {
-          vaultStatusText.textContent = vaultUnlocked ? "Private Research · Lock" : "Private Research";
+          vaultStatusText.textContent = vaultUnlocked ? "Resonance Active" : "Pulse Signal";
         }
       }
     }
@@ -2605,8 +2490,8 @@
       var wide = innerWidth > 900;
       morphState.xShift = (idx === 0 || idx === 5) && wide ? 1.78 : 0;
       morphState.netAlpha = idx === 3 ? 0.3 : 0;
-      morphState.opacity = !wide ? (idx === 0 ? 0.22 : idx === 5 ? 0.45 : 0.14)
-        : (idx === 0 ? 0.42 : idx === 5 ? 0.8 : idx === 3 ? 0.56 : idx === 1 ? 0.44 : 0.16);
+      morphState.opacity = !wide ? (idx === 0 ? 0.48 : idx === 5 ? 0.55 : 0.14)
+        : (idx === 0 ? 0.86 : idx === 5 ? 0.85 : idx === 3 ? 0.56 : idx === 1 ? 0.44 : 0.16);
       morphState.sScale = idx === 0 ? (wide ? 0.94 : 0.56) : 0.001;
     }
 
@@ -2710,46 +2595,35 @@
 
       var sep = Math.min(1.0, unlockBlend * 0.75 + heroScrollP * 0.85);
 
-      /* Animate Hexagonal Titanium Vault + Interlocking Armor + Left-Side Traveling Particles */
+      /* Animate Wave Interference Field (cursor acts as ultrasonic probe distorting the rings) */
       var curS = sGroup.scale.x + (morphState.sScale - sGroup.scale.x) * ease;
       sGroup.scale.setScalar(curS);
       sGroup.visible = curS > 0.02;
       if (sGroup.visible) {
         var isWide = innerWidth > 900;
         sGroup.position.x = curShift;
-        sGroup.position.y = (isWide ? 0.0 : 1.52) + Math.sin(time * 0.8) * 0.04;
+        sGroup.position.y = (isWide ? 0.0 : 1.38) + Math.sin(time * 0.8) * 0.03;
         sGroup.position.z = (isWide ? 0 : -0.6) + heroScrollP * 0.32;
-        sMesh.rotation.y = smx * 0.46 + Math.sin(time * 0.32) * 0.18 + heroScrollP * 0.4;
-        sMesh.rotation.x = -smy * 0.3 + Math.cos(time * 0.28) * 0.08 - heroScrollP * 0.14;
-
-        dialOuter.position.z = -sep * 0.22;
-        dialOuter.rotation.y = -heroScrollP * 0.22;
-        tickRing.rotation.z = -time * 0.06 - sep * 0.42;
-        for (var vi = 0; vi < vaultArcs.length; vi++) {
-          var va = vaultArcs[vi];
-          var breatheR = Math.sin(time * 0.9 + vi * 2.1) * 0.018;
-          var pushOut = breatheR + unlockBlend * 0.28 + heroScrollP * 0.18 + clickPulse * 0.14;
-          va.grp.rotation.z = va.baseRot + time * va.speed + unlockBlend * (0.45 + vi * 0.18);
-          va.grp.position.set(Math.cos(va.ang) * pushOut, Math.sin(va.ang) * pushOut, sep * 0.12 + clickPulse * 0.06);
-        }
-
-        for (var apj = 0; apj < armorPlates.length; apj++) {
-          var ap = armorPlates[apj];
-          var apOut = unlockBlend * 0.18 + clickPulse * 0.1 + Math.sin(time * 1.1 + apj) * 0.008;
-          ap.grp.position.set(Math.cos(ap.ang) * apOut, Math.sin(ap.ang) * apOut, -sep * 0.08);
-        }
-
-        innerBezel.position.z = 0.19 + sep * 0.16;
-        irisDisc.position.z = 0.205 + sep * 0.2;
-        khTop.position.z = 0.22 + sep * 0.26;
-        khSlot.position.z = 0.22 + sep * 0.26;
+        sMesh.rotation.y = smx * 0.22;
+        sMesh.rotation.x = -smy * 0.16;
 
         var unlockVal = Math.min(1, unlockBlend + clickPulse * 0.4);
-        irisMat.uniforms.uTime.value = time;
-        irisMat.uniforms.uUnlock.value = unlockVal;
+        waveMat.uniforms.uTime.value = time;
+        waveMat.uniforms.uMouse.value.set(ptrX - curShift, ptrY);
+        waveMat.uniforms.uProbe.value = hoverProx;
+        waveMat.uniforms.uUnlock.value = unlockVal;
+        waveMat.uniforms.uPulse.value = clickPulse;
+        waveMat.uniforms.uOpacity.value = 1 - heroScrollP * 0.85;
         sHaloMat.uniforms.uUnlock.value = unlockVal;
-        sHaloMat.uniforms.uOpacity.value = Math.min(isWide ? 0.22 : 0.14, curS * 0.24);
-        sWire.rotation.set(sMesh.rotation.x * 0.5 + heroScrollP * 0.38, sMesh.rotation.y * 0.5 - heroScrollP * 0.22, -time * 0.16 - unlockBlend * 1.1 - clickPulse * 0.9);
+        sHaloMat.uniforms.uOpacity.value = Math.min(isWide ? 0.18 : 0.12, curS * 0.2);
+        sWire.rotation.set(sMesh.rotation.x * 0.5 + heroScrollP * 0.28, sMesh.rotation.y * 0.5, 0);
+        for (var prk = 0; prk < pulseRings.length; prk++) {
+          var pr = pulseRings[prk];
+          var ph = (time * 0.26 + pr.offset + clickPulse * 0.35) % 1.0;
+          pr.mesh.scale.setScalar(0.58 + ph * 1.15);
+          pr.mat.opacity = Math.sin(ph * Math.PI) * (0.28 + hoverProx * 0.22 + clickPulse * 0.25) * (1 - heroScrollP);
+          pr.mat.color.setHex(vaultUnlocked ? 0x38d9a9 : (prk === 0 ? 0xff5a26 : 0xf3efe6));
+        }
       }
 
       /* Stationary interactive particle field: ambient breathe + elastic cursor displacement */
@@ -2798,6 +2672,58 @@
     if (window.Flip) {
       window.gsap.registerPlugin(window.Flip);
     }
+
+    /* Apple Liquid Glass Optical Edge-Bezel Displacement Map + Pointer Specular Tracking */
+    (function () {
+      function makeGlassMap(w, h, r, bezel) {
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var ctx = c.getContext("2d");
+        if (!ctx) return "";
+        var img = ctx.createImageData(w, h);
+        var d = img.data;
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            var qx = Math.max(0, Math.abs(x - w * 0.5) - (w * 0.5 - r));
+            var qy = Math.max(0, Math.abs(y - h * 0.5) - (h * 0.5 - r));
+            var dist = Math.hypot(qx, qy) - r;
+            var edge = Math.max(0, Math.min(1, 1 + dist / bezel));
+            var mag = edge * edge * 0.85;
+            var nx = (x - w * 0.5) / (w * 0.5);
+            var ny = (y - h * 0.5) / (h * 0.5);
+            var idx = (y * w + x) * 4;
+            d[idx] = Math.round(128 + nx * mag * 127);
+            d[idx + 1] = Math.round(128 + ny * mag * 127);
+            d[idx + 2] = 128;
+            d[idx + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        return c.toDataURL("image/png");
+      }
+      var dockImg = document.getElementById("lgDockMap");
+      if (dockImg) dockImg.setAttribute("href", makeGlassMap(256, 64, 30, 18));
+      var btnImg = document.getElementById("lgBtnMap");
+      if (btnImg) btnImg.setAttribute("href", makeGlassMap(160, 64, 30, 16));
+
+      var siteNav = document.getElementById("siteNav");
+      if (siteNav && !coarse) {
+        siteNav.addEventListener("pointermove", function (e) {
+          var r = siteNav.getBoundingClientRect();
+          siteNav.style.setProperty("--lgx", (e.clientX - r.left).toFixed(1) + "px");
+          siteNav.style.setProperty("--lgy", (e.clientY - r.top).toFixed(1) + "px");
+        }, { passive: true });
+      }
+      if (!coarse) {
+        document.addEventListener("pointermove", function (e) {
+          var el = e.target && e.target.closest ? e.target.closest(".nav-pill-btn, .btn-ed, .lg-glass-btn, .back-top-float, .vault-status, .story-step-btn, .cs-toggle-btn, .tk-filter, .cx-btn, .email-pill, .copy-email-btn, .doc-pill") : null;
+          if (!el) return;
+          var r = el.getBoundingClientRect();
+          el.style.setProperty("--gx", (e.clientX - r.left).toFixed(1) + "px");
+          el.style.setProperty("--gy", (e.clientY - r.top).toFixed(1) + "px");
+        }, { passive: true });
+      }
+    })();
 
     /* Cursor-origin radial liquid fill tracking on kinetic CTA buttons */
     document.querySelectorAll(".btn-ed.btn-kinetic").forEach(function (btn) {
@@ -3030,8 +2956,18 @@
       });
     }
 
+    var backTopBtn = document.getElementById("backToTop");
+    var footerBackTop = document.getElementById("footerBackTop");
+    function scrollToTop() {
+      if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+      else window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
+    if (backTopBtn) backTopBtn.addEventListener("click", scrollToTop);
+    if (footerBackTop) footerBackTop.addEventListener("click", scrollToTop);
+
     function updateChrome() {
       var y = window.scrollY;
+      if (backTopBtn) backTopBtn.classList.toggle("show", y > 460);
       if (nav) {
         nav.classList.toggle("scrolled", y > 40);
         nav.classList.remove("nav-hidden");
@@ -3068,7 +3004,7 @@
           var lbl = a.querySelector(".cr-lbl");
           if (lbl) {
             if (!lbl.getAttribute("data-orig")) lbl.setAttribute("data-orig", lbl.textContent);
-            lbl.textContent = k === active ? lbl.getAttribute("data-orig") + " · " + pct + "%" : lbl.getAttribute("data-orig");
+            lbl.textContent = lbl.getAttribute("data-orig");
           }
           if (k === active) a.setAttribute("aria-current", "true");
           else a.removeAttribute("aria-current");
